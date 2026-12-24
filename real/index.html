@@ -177,21 +177,21 @@
   /* ================= 편집 모드 ================= */
   #editor{ position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(4,6,14,.66); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
   #editor[hidden]{ display:none; }
-  .ed-card{ width:min(95vw, 450px); max-height:92dvh; overflow:auto; background:linear-gradient(180deg, #1b1411, #120d0b); color:#f7ead4; border:1px solid rgba(244,213,141,.38); border-radius:18px; padding:16px 16px 18px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .ed-card{ width:min(95vw, 450px); max-height:95dvh; overflow:auto; background:linear-gradient(180deg, #1b1411, #120d0b); color:#f7ead4; border:1px solid rgba(244,213,141,.38); border-radius:18px; padding:14px 16px 12px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
   .ed-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
   .ed-head h2{ margin:0; font-family:var(--font-title); font-weight:500; font-size:19px; letter-spacing:.04em; color:var(--gold); }
   .ed-close{ width:34px; height:34px; border-radius:50%; border:1px solid rgba(244,213,141,.3); background:transparent; color:#f7ead4; font-size:16px; cursor:pointer; }
-  .ed-card label{ display:block; font-size:12px; letter-spacing:.06em; color:rgba(244,213,141,.85); margin:10px 0 4px; }
+  .ed-card label{ display:block; font-size:12px; letter-spacing:.06em; color:rgba(244,213,141,.85); margin:7px 0 3px; }
   .ed-card input, .ed-card textarea{ width:100%; font-family:var(--font-serif); font-size:15px; line-height:1.55; color:#fffaf0; background:rgba(255,255,255,.07); border:1px solid rgba(244,213,141,.24); border-radius:10px; padding:9px 11px; outline:none; resize:vertical; }
   .ed-card textarea{ min-height:150px; }
   .ed-card input:focus, .ed-card textarea:focus{ border-color:rgba(244,213,141,.7); background:rgba(255,255,255,.1); }
-  .ed-tip{ margin:10px 0 0; font-size:12px; line-height:1.55; color:rgba(247,234,212,.66); }
-  .ed-actions{ display:flex; gap:8px; margin-top:14px; }
+  .ed-tip{ margin:7px 0 0; font-size:12px; line-height:1.55; color:rgba(247,234,212,.66); }
+  .ed-actions{ display:flex; gap:8px; margin-top:12px; }
   .ed-actions button{ flex:1; padding:11px 6px; border-radius:12px; border:1px solid rgba(244,213,141,.5); font-family:var(--font-body); font-size:13.5px; font-weight:700; cursor:pointer; }
   #edApply{ background:transparent; color:var(--gold); }
   #edPng, #edShare{ background:transparent; color:var(--gold); }
   #edSave{ width:100%; margin-top:8px; padding:11px 6px; border-radius:12px; border:1px solid transparent; background:linear-gradient(180deg, #f7e0a4, #d6a94f); color:#3b2408; font-family:var(--font-body); font-size:13.5px; font-weight:700; cursor:pointer; }
-  .ed-guide{ margin:8px 0 0; font-size:11.5px; line-height:1.55; color:rgba(247,234,212,.80); text-align:center; word-break:keep-all; }
+  .ed-guide{ margin:6px 0 0; font-size:11.5px; line-height:1.55; color:rgba(247,234,212,.80); text-align:center; word-break:keep-all; }
   .ed-mini{ margin:8px 0 0; font-size:11px; color:rgba(247,234,212,.45); text-align:center; }
   #toast{ position:fixed; left:50%; bottom:86px; transform:translate(-50%, 16px); z-index:20; background:rgba(18,14,10,.92); color:#fbeecf; border:1px solid rgba(244,213,141,.4); padding:10px 16px; border-radius:999px; font-size:13.5px; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; max-width:88vw; text-align:center; }
   #toast.on{ opacity:1; transform:translate(-50%, 0); }

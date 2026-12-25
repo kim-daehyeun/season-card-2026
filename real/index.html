@@ -9,9 +9,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1738">
-<meta property="og:title" content="성탄·신년 봉투 카드 실사 템플릿 무료 샘플 4종">
-<meta property="og:description" content="봉투를 터치하면 성탄·신년 편지 카드 무료 샘플 4종이 열려요. 직접 찍은 실사 사진에 범용 인사 문구를 담아 누구나 문구만 바꿔 쓸 수 있는 템플릿입니다.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="goldland 편지 카드">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="따뜻한 성탄 편지가 도착했어요">
+<meta property="og:description" content="눌러서 봉투를 열어 보세요 — 소중한 분께 드리는 성탄·신년 편지 카드">
+<meta property="og:url" content="https://kim-daehyeun.github.io/season-card-2026/real/">
+<meta property="og:image" content="https://kim-daehyeun.github.io/season-card-2026/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="버건디 성탄 봉투와 따뜻한 성탄 편지가 도착했어요 안내">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="따뜻한 성탄 편지가 도착했어요">
+<meta name="twitter:description" content="눌러서 봉투를 열어 보세요 — 소중한 분께 드리는 성탄·신년 편지 카드">
+<meta name="twitter:image" content="https://kim-daehyeun.github.io/season-card-2026/og-cover.jpg">
 <title>성탄·신년 봉투 카드 무료 샘플 4종 · 실사 템플릿</title>
 <style>
   :root{
@@ -64,6 +75,9 @@
   body.opening .seal{ transform:translate(-50%,-50%) scale(1.45) rotate(18deg); opacity:0; }
   body.opening .env-letter{ transform:translateY(-58%) scale(1.04); opacity:0; }
   .env-hint{ margin:0; font-size:clamp(13px, 3.4vmin, 16px); letter-spacing:.08em; color:var(--hint); text-shadow:0 1px 10px rgba(0,0,0,.65); animation:breathe 2.6s ease-in-out infinite; text-align:center; }
+  /* v6: 봉투 화면 To. + 터치 즉응 */
+  .env-to{ margin:-10px 0 0; font-family:var(--font-pen); font-style:italic; font-size:clamp(17px, 4.4vmin, 22px); line-height:1.2; color:var(--gold); text-shadow:0 1px 8px rgba(0,0,0,.78), 0 0 14px rgba(0,0,0,.5); text-align:center; max-width:88vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .envelope, .picks button.pk, .picks-bar .pk-nav, .toolbar button, .ed-card button{ touch-action:manipulation; }
   @keyframes breathe{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
 
   /* ================= 테마 고르기 (무료 샘플 4종) · v4 정원형 고정 + 좌우 화살표 캐러셀 ================= */
@@ -190,22 +204,32 @@
   /* ================= 편집 모드 ================= */
   #editor{ position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(4,6,14,.66); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
   #editor[hidden]{ display:none; }
-  .ed-card{ width:min(95vw, 450px); max-height:95dvh; overflow:auto; background:linear-gradient(180deg, #1b1411, #120d0b); color:#f7ead4; border:1px solid rgba(244,213,141,.38); border-radius:18px; padding:14px 16px 12px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
-  .ed-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
-  .ed-head h2{ margin:0; font-family:var(--font-title); font-weight:500; font-size:19px; letter-spacing:.04em; color:var(--gold); }
+  .ed-card{ width:min(95vw, 450px); max-height:95dvh; overflow:auto; background:linear-gradient(180deg, #1b1411, #120d0b); color:#f7ead4; border:1px solid rgba(244,213,141,.38); border-radius:18px; padding:10px 16px 8px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .ed-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .ed-head h2{ margin:0; font-family:var(--font-title); font-weight:500; font-size:18px; letter-spacing:.04em; color:var(--gold); }
   .ed-close{ width:34px; height:34px; border-radius:50%; border:1px solid rgba(244,213,141,.3); background:transparent; color:#f7ead4; font-size:16px; cursor:pointer; }
-  .ed-card label{ display:block; font-size:12px; letter-spacing:.06em; color:rgba(244,213,141,.85); margin:7px 0 3px; }
-  .ed-card input, .ed-card textarea{ width:100%; font-family:var(--font-serif); font-size:15px; line-height:1.55; color:#fffaf0; background:rgba(255,255,255,.07); border:1px solid rgba(244,213,141,.24); border-radius:10px; padding:9px 11px; outline:none; resize:vertical; }
-  .ed-card textarea{ min-height:150px; }
+  .ed-card label{ display:block; font-size:12px; letter-spacing:.06em; color:rgba(244,213,141,.85); margin:4px 0 2px; }
+  .ed-card input, .ed-card textarea{ width:100%; font-family:var(--font-serif); font-size:15px; line-height:1.55; color:#fffaf0; background:rgba(255,255,255,.07); border:1px solid rgba(244,213,141,.24); border-radius:10px; padding:7px 10px; outline:none; resize:vertical; -webkit-user-select:text; user-select:text; touch-action:manipulation; }
+  .ed-card textarea{ min-height:116px; }
   .ed-card input:focus, .ed-card textarea:focus{ border-color:rgba(244,213,141,.7); background:rgba(255,255,255,.1); }
-  .ed-tip{ margin:7px 0 0; font-size:12px; line-height:1.55; color:rgba(247,234,212,.66); }
-  .ed-actions{ display:flex; gap:8px; margin-top:12px; }
+  .ed-tip{ margin:5px 0 0; font-size:11.5px; line-height:1.5; color:rgba(247,234,212,.66); }
+  .ed-actions{ display:flex; gap:8px; margin-top:8px; }
   .ed-actions button{ flex:1; padding:11px 6px; border-radius:12px; border:1px solid rgba(244,213,141,.5); font-family:var(--font-body); font-size:13.5px; font-weight:700; cursor:pointer; }
+  .ed-actions-main button{ padding:10px 6px; }
+  #edLink{ flex:1.3; border:1px solid transparent; background:linear-gradient(180deg, #f7e0a4, #d6a94f); color:#3b2408; font-size:14.5px; font-weight:800; box-shadow:0 4px 14px rgba(214,169,79,.22); }
   #edApply{ background:transparent; color:var(--gold); }
-  #edPng, #edShare{ background:transparent; color:var(--gold); }
-  #edSave{ width:100%; margin-top:8px; padding:11px 6px; border-radius:12px; border:1px solid transparent; background:linear-gradient(180deg, #f7e0a4, #d6a94f); color:#3b2408; font-family:var(--font-body); font-size:13.5px; font-weight:700; cursor:pointer; }
-  .ed-guide{ margin:6px 0 0; font-size:11.5px; line-height:1.55; color:rgba(247,234,212,.80); text-align:center; word-break:keep-all; }
-  .ed-mini{ margin:8px 0 0; font-size:11px; color:rgba(247,234,212,.45); text-align:center; }
+  #edPng{ background:transparent; color:var(--gold); }
+  #edShare{ background:transparent; color:rgba(247,234,212,.82); border-color:rgba(244,213,141,.34); }
+  .ed-actions-sub button{ padding:9px 6px; border-radius:11px; font-size:12.5px; }
+  .ed-linkbox{ display:flex; gap:6px; margin-top:6px; }
+  .ed-linkbox[hidden]{ display:none; }
+  .ed-linkbox input{ flex:1; min-width:0; font-family:var(--font-body); font-size:12px; line-height:1.4; padding:8px 9px; color:#fff6e0; background:rgba(255,255,255,.06); border:1px solid rgba(244,213,141,.3); border-radius:9px; -webkit-user-select:all; user-select:all; }
+  #edLinkSelect{ flex:0 0 auto; padding:0 12px; border-radius:9px; border:1px solid rgba(244,213,141,.45); background:transparent; color:var(--gold); font-family:var(--font-body); font-size:12px; font-weight:700; cursor:pointer; }
+  .ed-guide-key{ margin-top:6px; color:rgba(247,234,212,.88); }
+  .ed-sep{ border:0; border-top:1px solid rgba(244,213,141,.2); margin:9px 0 6px; }
+  #edSave{ width:100%; margin-top:0; padding:8px 6px; border-radius:11px; border:1px solid rgba(244,213,141,.34); background:transparent; color:rgba(247,234,212,.84); font-family:var(--font-body); font-size:12.5px; font-weight:700; cursor:pointer; }
+  .ed-guide{ margin:4px 0 0; font-size:11px; line-height:1.45; color:rgba(247,234,212,.80); text-align:center; word-break:keep-all; }
+  .ed-mini{ margin:5px 0 0; font-size:10.5px; color:rgba(247,234,212,.45); text-align:center; }
   #toast{ position:fixed; left:50%; bottom:86px; transform:translate(-50%, 16px); z-index:20; background:rgba(18,14,10,.92); color:#fbeecf; border:1px solid rgba(244,213,141,.4); padding:10px 16px; border-radius:999px; font-size:13.5px; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; max-width:88vw; text-align:center; }
   #toast.on{ opacity:1; transform:translate(-50%, 0); }
 </style>
@@ -227,6 +251,7 @@
       <span class="env-flap"></span>
       <span class="seal" id="elSeal"><svg viewBox="0 0 48 48" width="70%" height="70%" aria-hidden="true"><path d="M24 32.5c-5.8-4.2-9.5-7.6-9.5-11.4 0-2.6 2-4.6 4.5-4.6 1.7 0 3.3.9 4.2 2.3h1.6c.9-1.4 2.5-2.3 4.2-2.3 2.5 0 4.5 2 4.5 4.6 0 3.8-3.7 7.2-9.5 11.4z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 40.5C12 38.5 7.5 31.8 7.5 24c0-6.8 3.6-12.5 9-15.5"/><path d="M28 40.5C36 38.5 40.5 31.8 40.5 24c0-6.8-3.6-12.5-9-15.5"/><path d="M12 35l-2.5-2.5M9.5 30l-2-3M8.5 24.5L7 21M9.5 19l-.5-3.5M12 14l.5-3.2M15.2 10.5l1.5-2.5"/><path d="M36 35l2.5-2.5M38.5 30l2-3M39.5 24.5L41 21M38.5 19l.5-3.5M36 14l-.5-3.2M32.8 10.5l-1.5-2.5"/></g></svg></span>
     </button>
+    <p class="env-to" id="elEnvTo" aria-live="polite"></p>
     <p class="env-hint">톡, 눌러서 편지를 열어 보세요</p>
   </div>
 
@@ -288,13 +313,22 @@
     <label for="f_sub">한 줄 소개</label>
     <input id="f_sub" type="text" autocomplete="off">
     <p class="ed-tip">바꾼 내용은 지금 카드에 바로 반영돼요. <b>적용</b>을 누르면 편지가 처음부터 다시 써 내려갑니다.</p>
-    <div class="ed-actions">
-      <button id="edApply" type="button">적용</button>
-      <button id="edPng" type="button">PNG 저장</button>
-      <button id="edShare" type="button">공유</button>
+    <div class="ed-actions ed-actions-main">
+      <button id="edLink" type="button">공유 링크 복사</button>
+      <button id="edPng" type="button">이미지(PNG) 저장</button>
     </div>
-    <button id="edSave" type="button">이 편지 HTML로 저장 (내용 포함)</button>
-    <p class="ed-guide">※ 봉투가 톡 열리는 파일로 보내려면 'HTML 저장', 정지 사진으로 보내려면 'PNG 저장' 또는 '이미지공유'를 누르세요.</p>
+    <div class="ed-linkbox" id="edLinkBox" hidden>
+      <input id="edLinkInput" type="text" readonly value="" aria-label="공유 링크 (읽기 전용)">
+      <button id="edLinkSelect" type="button">전체 선택</button>
+    </div>
+    <p class="ed-guide ed-guide-key">긴 편지도 공유 링크 안에 안전하게 담기며 서버에 저장되지 않아요.</p>
+    <div class="ed-actions ed-actions-sub">
+      <button id="edApply" type="button">적용</button>
+      <button id="edShare" type="button">이미지 공유</button>
+    </div>
+    <hr class="ed-sep">
+    <button id="edSave" type="button">PC·USB용 HTML 저장</button>
+    <p class="ed-guide">※ 카카오톡 직접 전송 시 열리지 않아요 (보관용)</p>
     <p class="ed-mini">실사 사진 · 100% 자체 제작 · 멜로디도 코드로 직접 합성</p>
   </div>
 </section>
@@ -318,7 +352,7 @@
 
   /* ---------------- DOM ---------------- */
   var $ = function(id){ return document.getElementById(id); };
-  var elEnvText = $("elEnvText"), elSeal = $("elSeal"), envelope = $("envelope");
+  var elEnvText = $("elEnvText"), elSeal = $("elSeal"), envelope = $("envelope"), elEnvTo = $("elEnvTo");
   var card = $("card"), cardInner = $("cardInner"), cardPhoto = $("cardPhoto");
   var elEyebrow = $("elEyebrow"), elTitle = $("elTitle"), elSub = $("elSub");
   var toName = $("toName"), toLab = $("toLab"), divider = $("divider"), letterBody = $("letterBody");
@@ -330,12 +364,31 @@
   function cur(){ var b = baseCfg(THEME), e = edits[THEME] || {};
     return { to: e.to != null ? e.to : b.to, from: e.from != null ? e.from : b.from,
              body: e.body != null ? e.body : b.body.slice(), title: e.title != null ? e.title : b.title,
-             sub: e.sub != null ? e.sub : b.sub, eyebrow: b.eyebrow, date: b.date, seal: b.seal, kind: b.kind, label: b.label,
+             sub: e.sub != null ? e.sub : b.sub, eyebrow: b.eyebrow, date: e.date != null ? e.date : b.date, seal: b.seal, kind: b.kind, label: b.label,
              winh: b.winh != null ? b.winh : 0.46, gtop: b.gtop != null ? b.gtop : 0.404,
              winpos: b.winpos || [0.5, 0.5], bgpos: b.bgpos || [0.5, 0.5] }; }
 
   /* ---------------- 환경(테마) 반영 ---------------- */
-  function applyTheme(id, smooth){
+  /* v6: 사용자가 고친 편지 글은 사진(테마)을 바꿔도 그대로 따라간다 */
+  function carryContentOnThemeSwitch(fromId, toId){
+    if(!fromId || fromId === toId || !CFG.themes[fromId] || !CFG.themes[toId]) return;
+    var e = edits[fromId]; if(!e) return;
+    var keys = ["to", "from", "body", "title", "sub", "date"], n = edits[toId] || {}, any = false;
+    keys.forEach(function(k){
+      if(e[k] == null) return;
+      if(k === "date" && e[k] === CFG.themes[fromId].date) return;   /* 테마 기본 날짜는 따라가지 않음 */
+      n[k] = Array.isArray(e[k]) ? e[k].slice() : e[k]; any = true;
+    });
+    if(any) edits[toId] = n;
+  }
+  function updateEnvTo(){
+    if(!elEnvTo) return;
+    var cc = cur();
+    elEnvTo.textContent = cc.to ? ("To. " + cc.to) : "";
+  }
+  function applyTheme(id, smooth, noCarry){
+    if(!CFG.themes[id]) id = CFG.start || THEME_IDS[0];
+    if(!noCarry && id !== THEME) carryContentOnThemeSwitch(THEME, id);
     THEME = id;
     var c = baseCfg(id);
     body.classList.remove("theme-xmas", "theme-newyear");
@@ -354,6 +407,7 @@
     FX.setKind(c.kind);
     Array.prototype.forEach.call(picksTrack.children, function(b){ b.classList.toggle("on", b.getAttribute("data-id") === id); });
     updatePickUI(!!smooth);
+    updateEnvTo();
     if(state === "open"){ startLetter(); }
   }
   function fitTitle(){
@@ -694,7 +748,7 @@
   /* ---------------- 편지 쓰기 ---------------- */
   function sleep(ms, gen){ return new Promise(function(res){ setTimeout(function(){ res(gen === GEN); }, ms); }); }
   function clearText(){
-    toName.textContent = ""; sigName.textContent = ""; letterBody.innerHTML = "";
+    toName.textContent = ""; sigName.textContent = ""; letterBody.textContent = "";
     dateText.classList.remove("on"); seal2.classList.remove("on");
     toLab.classList.remove("lit"); divider.classList.remove("lit");
     removeCursor();
@@ -714,7 +768,7 @@
   }
 
   function buildLetterLines(lines){
-    letterBody.innerHTML = "";
+    letterBody.textContent = "";
     var hostList = [];
     lines.forEach(function(ln){
       var d = document.createElement("div"); d.className = "ln";
@@ -784,8 +838,12 @@
   }
 
   /* ---------------- 열기 / 닫기 ---------------- */
+  var lastEnvelopeTap = 0;
   function openCard(){
     if(state !== "closed") return;
+    var now = Date.now();
+    if(now - lastEnvelopeTap < 220) return;   /* 터치·클릭 이중 발동 방지 */
+    lastEnvelopeTap = now;
     state = "opening";
     CardAudio.start(kindOf(THEME));
     FX.setSnow(1);
@@ -794,6 +852,7 @@
       if(state !== "opening") return;
       body.classList.remove("opening");
       state = "open";
+      card.scrollTop = 0;
       startLetter();
     }, 720);
   }
@@ -804,6 +863,7 @@
     state = "closed";
     FX.setSnow(0);
     cardPhoto.style.transform = "";
+    card.scrollTop = 0;
   }
   envelope.addEventListener("click", openCard);
   card.addEventListener("click", function(e){
@@ -845,10 +905,16 @@
   function openEditor(){ fillEditor(); editor.hidden = false; }
   function closeEditor(){ editor.hidden = true; }
   function readEditor(){
+    var prev = edits[THEME] || {};
+    var rawBody = f_body.value.replace(/\r/g, "");
+    var lines = rawBody.split("\n").map(function(s){ return s.trim(); }).filter(function(s,i,a){ return s.length>0 || (i>0 && i<a.length-1); });
+    var joined = lines.join("\n");
+    if(joined.length > 1200){ joined = Array.from(joined).slice(0, 1200).join(""); lines = joined.split("\n"); }
     edits[THEME] = { to: f_to.value.trim() || "소중한 분께", from: f_from.value.trim() || "마음을 담아 드림",
-      body: f_body.value.replace(/\r/g, "").split("\n").map(function(s){ return s.trim(); }).filter(function(s,i,a){ return s.length>0 || (i>0 && i<a.length-1); }),
-      title: (f_title.value.trim() || baseCfg(THEME).title), sub: f_sub.value.trim() };
+      body: lines, title: (f_title.value.trim() || baseCfg(THEME).title), sub: f_sub.value.trim(),
+      date: prev.date != null ? prev.date : baseCfg(THEME).date };
     if(edits[THEME].body.length === 0) edits[THEME].body = [""];
+    updateEnvTo();
   }
   function applyEdits(){
     readEditor();
@@ -862,6 +928,155 @@
   $("edApply").addEventListener("click", function(){ applyEdits(); closeEditor(); });
   $("edPng").addEventListener("click", function(){ readEditor(); var cc = cur(); elTitle.textContent = cc.title; elSub.textContent = cc.sub; fitTitle(); exportPNG("download"); });
   $("edShare").addEventListener("click", function(){ readEditor(); var cc = cur(); elTitle.textContent = cc.title; elSub.textContent = cc.sub; fitTitle(); shareCard(); });
+  $("edLink").addEventListener("click", function(){ copyShareLink(); });
+  $("edLinkSelect").addEventListener("click", function(){
+    var inp = $("edLinkInput"); if(!inp || !inp.value) return;
+    try{ inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); }catch(e){}
+    toast("공유 링크를 전체 선택했어요");
+  });
+  $("edLinkInput").addEventListener("focus", function(){ try{ this.select(); }catch(e){} });
+
+  /* ================= v6: 해시 공유 링크 엔진 (#c=v1|v2.payload, 순수 JS · 외부 라이브러리 0) ================= */
+  var shareReady = null;
+  function cleanLine(s, max){
+    if(s == null) return "";
+    s = String(s).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+    return Array.from(s).slice(0, max).join("").trim();
+  }
+  function cleanBodyText(s, max){
+    if(s == null) return "";
+    s = String(s).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "");
+    var lines = s.split("\n").map(function(ln){ return ln.replace(/\t/g, " ").trim(); });
+    var out = lines.join("\n").trim();
+    if(out.length > max) out = Array.from(out).slice(0, max).join("");
+    return out;
+  }
+  function bytesToB64url(bytes){
+    var bin = "", chunk = 0x8000;
+    for(var i = 0; i < bytes.length; i += chunk){
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+  function b64urlToBytes(str){
+    var s = String(str || "").replace(/-/g, "+").replace(/_/g, "/").replace(/[^A-Za-z0-9+/=]/g, "");
+    if(!s) throw new Error("empty payload");
+    while(s.length % 4) s += "=";
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function hasDeflate(){
+    return (typeof CompressionStream !== "undefined") && (typeof DecompressionStream !== "undefined")
+      && (typeof Response !== "undefined") && (typeof Blob !== "undefined");
+  }
+  function deflateRaw(bytes){
+    var cs = new CompressionStream("deflate-raw");
+    var stream = new Blob([bytes]).stream().pipeThrough(cs);
+    return new Response(stream).arrayBuffer().then(function(buf){ return new Uint8Array(buf); });
+  }
+  function inflateRaw(bytes){
+    var ds = new DecompressionStream("deflate-raw");
+    var stream = new Blob([bytes]).stream().pipeThrough(ds);
+    return new Response(stream).arrayBuffer().then(function(buf){ return new Uint8Array(buf); });
+  }
+  function encodePayload(obj){
+    return {
+      t: (obj.t && CFG.themes[obj.t]) ? obj.t : THEME,
+      to: cleanLine(obj.to, 24), ti: cleanLine(obj.ti, 40), s: cleanLine(obj.s, 40),
+      b: cleanBodyText(obj.b, 1200), f: cleanLine(obj.f, 24), d: cleanLine(obj.d, 20)
+    };
+  }
+  function sanitizeDecoded(src){
+    if(!src || typeof src !== "object" || Array.isArray(src)) throw new Error("bad payload");
+    var out = {};
+    if(typeof src.t === "string" && CFG.themes[src.t]) out.t = src.t;
+    if(typeof src.to === "string") out.to = cleanLine(src.to, 24);
+    if(typeof src.ti === "string") out.ti = cleanLine(src.ti, 40);
+    if(typeof src.s === "string") out.s = cleanLine(src.s, 40);
+    if(typeof src.b === "string") out.b = cleanBodyText(src.b, 1200);
+    if(typeof src.f === "string") out.f = cleanLine(src.f, 24);
+    if(typeof src.d === "string") out.d = cleanLine(src.d, 20);
+    return out;
+  }
+  function shareBaseUrl(){
+    try{
+      var u = new URL(location.href);
+      u.hash = "";
+      ["to", "theme", "edit"].forEach(function(k){ u.searchParams.delete(k); });
+      return u.href;
+    }catch(e){ return location.href.split("#")[0]; }
+  }
+  async function buildShareLink(opts){
+    opts = opts || {};
+    var cc = cur();
+    var payload = encodePayload({ t: THEME, to: cc.to, ti: cc.title, s: cc.sub, b: cc.body.join("\n"), f: cc.from, d: cc.date });
+    var bytes = new TextEncoder().encode(JSON.stringify(payload));
+    var ver = "v1", out;
+    if(opts.version !== "v1" && hasDeflate()){
+      try{ out = bytesToB64url(await deflateRaw(bytes)); ver = "v2"; }
+      catch(e){ out = bytesToB64url(bytes); ver = "v1"; }
+    } else {
+      out = bytesToB64url(bytes);
+    }
+    return { url: shareBaseUrl() + "#c=" + ver + "." + out, version: ver, payload: payload, bytes: bytes.length, payloadLen: out.length };
+  }
+  async function decodeShareHash(hash){
+    var m = /^#c=(v1|v2)\.([A-Za-z0-9_-]+)$/.exec(String(hash || ""));
+    if(!m) throw new Error("bad hash format");
+    var bytes = b64urlToBytes(m[2]);
+    if(m[1] === "v2"){
+      if(typeof DecompressionStream === "undefined") throw new Error("no DecompressionStream");
+      bytes = await inflateRaw(bytes);
+    }
+    var txt = new TextDecoder("utf-8").decode(bytes);
+    return sanitizeDecoded(JSON.parse(txt));
+  }
+  function applyPayload(p){
+    var t = (p.t && CFG.themes[p.t]) ? p.t : THEME;
+    var b = baseCfg(t);
+    var lines = p.b != null ? p.b.split("\n").map(function(s){ return s.trim(); }).filter(function(s,i,a){ return s.length > 0 || (i > 0 && i < a.length - 1); }) : b.body.slice();
+    if(lines.length === 0) lines = [""];
+    edits[t] = {
+      to: (p.to != null && p.to !== "") ? p.to : b.to,
+      from: (p.f != null && p.f !== "") ? p.f : b.from,
+      body: lines,
+      title: (p.ti != null && p.ti !== "") ? p.ti : b.title,
+      sub: p.s != null ? p.s : b.sub,
+      date: (p.d != null && p.d !== "") ? p.d : b.date
+    };
+    applyTheme(t, false, true);
+    if(editor && !editor.hidden) fillEditor();
+  }
+  function applyHashFromLocation(){
+    var h = location.hash || "";
+    if(h.indexOf("#c=") !== 0) return Promise.resolve({ ok: false, skipped: true });
+    return decodeShareHash(h).then(function(p){
+      applyPayload(p);
+      return { ok: true, payload: p };
+    }).catch(function(err){
+      toast("공유 링크가 손상되어 기본 샘플로 열었어요");
+      return { ok: false, error: String(err && err.message ? err.message : err) };
+    });
+  }
+  function showLinkBox(url){
+    var box = $("edLinkBox"), inp = $("edLinkInput");
+    if(!box || !inp) return;
+    inp.value = url;
+    box.hidden = false;
+    try{ inp.scrollLeft = 0; }catch(e){}
+  }
+  async function copyShareLink(){
+    readEditor();
+    var cc = cur();
+    elTitle.textContent = cc.title; elSub.textContent = cc.sub; fitTitle();
+    toast("공유 링크를 만드는 중…");
+    var made = await buildShareLink();
+    showLinkBox(made.url);
+    var ok = await copyText(made.url);
+    toast(ok ? "공유 링크가 복사됐어요! 카톡에 붙여 넣으세요" : "링크를 길게 눌러 전체 선택 후 복사해 주세요");
+    return made;
+  }
 
   /* ---------------- 저장 / 공유 ---------------- */
   function safeName(s){ return String(s).replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 28) || "편지카드"; }
@@ -1129,7 +1344,10 @@
     catch(e){
       try{
         var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); return true;
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try{ ok = document.execCommand("copy"); }catch(e3){ ok = false; }
+        ta.remove(); return !!ok;
       }catch(e2){ return false; }
     }
   }
@@ -1178,10 +1396,12 @@
       var s = CFG.themes[id], e = edits[id] || {};
       dump.themes[id] = { kind: s.kind, label: s.label, short: s.short, envText: s.envText,
         eyebrow: s.eyebrow, title: id === THEME ? cc.title : s.title, sub: id === THEME ? cc.sub : s.sub,
-        to: id === THEME ? cc.to : s.to, from: id === THEME ? cc.from : s.from, date: s.date, seal: s.seal,
+        to: id === THEME ? cc.to : s.to, from: id === THEME ? cc.from : s.from, date: id === THEME ? cc.date : s.date, seal: s.seal,
         winh: s.winh, gtop: s.gtop, winpos: s.winpos, bgpos: s.bgpos,
         body: id === THEME ? cc.body : s.body };
     });
+    var lb = root.querySelector("#edLinkBox"); if(lb) lb.setAttribute("hidden", "");
+    var li = root.querySelector("#edLinkInput"); if(li) li.setAttribute("value", "");
     root.querySelector("#card-config").textContent = JSON.stringify(dump).replace(/</g, "\\u003c");
     var html = "<!DOCTYPE html>\n" + root.outerHTML;
     var blob = new Blob([html], { type: "text/html;charset=utf-8" });
@@ -1211,12 +1431,30 @@
     var q = new URLSearchParams(location.search);
     if(q.get("edit") === "1") openEditor();
     if(q.get("theme") && CFG.themes[q.get("theme")]) { applyTheme(q.get("theme")); }
+    /* ?to=이름 — 링크로 받는 분 이름만 자동 채움 (본문은 URL에 넣지 않음, 최대 24자, textContent로만 표시) */
+    var toParam = q.get("to");
+    if(toParam){
+      toParam = String(toParam).replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
+      toParam = Array.from(toParam).slice(0, 24).join("").trim();
+      if(toParam){
+        THEME_IDS.forEach(function(id){ edits[id] = edits[id] || {}; edits[id].to = toParam; });
+        updateEnvTo();
+        if(state === "open"){ startLetter(); }
+      }
+    }
   } catch(e) {}
+
+  /* v6: 해시 공유 링크(#c=v1|v2.payload) 복원 — 해시에 to 가 있으면 ?to= 보다 우선 */
+  shareReady = applyHashFromLocation();
+  window.addEventListener("hashchange", function(){ shareReady = applyHashFromLocation(); });
 
   // 자동 확인용
   window.__letter = { open:openCard, close:closeCard, complete:completeLetter, theme:applyTheme,
     getState:function(){ return state; }, isTyping:function(){ return typing; }, cur:cur, edits:function(){ return edits; },
-    audio:CardAudio, fx:FX, png:renderCardCanvas, editor:{ open:openEditor, close:closeEditor, apply:applyEdits,
+    audio:CardAudio, fx:FX, png:renderCardCanvas,
+    share:{ encode:buildShareLink, decode:decodeShareHash, applyHash:applyHashFromLocation, copy:copyShareLink,
+      ready:function(){ return shareReady; }, baseUrl:shareBaseUrl },
+    editor:{ open:openEditor, close:closeEditor, apply:applyEdits,
       fields:{ to:f_to, from:f_from, body:f_body, title:f_title, sub:f_sub } } };
 })();
 </script>

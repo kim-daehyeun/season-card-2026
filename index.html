@@ -204,32 +204,34 @@
   /* ================= 편집 모드 ================= */
   #editor{ position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(4,6,14,.66); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
   #editor[hidden]{ display:none; }
-  .ed-card{ width:min(95vw, 450px); max-height:95dvh; overflow:auto; background:linear-gradient(180deg, #1b1411, #120d0b); color:#f7ead4; border:1px solid rgba(244,213,141,.38); border-radius:18px; padding:10px 16px 8px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
-  .ed-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .ed-card{ width:min(95vw, 450px); max-height:95dvh; overflow:auto; background:linear-gradient(180deg, #1b1411, #120d0b); color:#f7ead4; border:1px solid rgba(244,213,141,.38); border-radius:18px; padding:8px 16px 6px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .ed-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; }
   .ed-head h2{ margin:0; font-family:var(--font-title); font-weight:500; font-size:18px; letter-spacing:.04em; color:var(--gold); }
-  .ed-close{ width:34px; height:34px; border-radius:50%; border:1px solid rgba(244,213,141,.3); background:transparent; color:#f7ead4; font-size:16px; cursor:pointer; }
-  .ed-card label{ display:block; font-size:12px; letter-spacing:.06em; color:rgba(244,213,141,.85); margin:4px 0 2px; }
+  .ed-close{ width:28px; height:28px; border-radius:50%; border:1px solid rgba(244,213,141,.3); background:transparent; color:#f7ead4; font-size:15px; cursor:pointer; }
+  .ed-card label{ display:block; font-size:12px; letter-spacing:.06em; color:rgba(244,213,141,.85); margin:3px 0 2px; }
   .ed-card input, .ed-card textarea{ width:100%; font-family:var(--font-serif); font-size:15px; line-height:1.55; color:#fffaf0; background:rgba(255,255,255,.07); border:1px solid rgba(244,213,141,.24); border-radius:10px; padding:7px 10px; outline:none; resize:vertical; -webkit-user-select:text; user-select:text; touch-action:manipulation; }
   .ed-card textarea{ min-height:116px; }
   .ed-card input:focus, .ed-card textarea:focus{ border-color:rgba(244,213,141,.7); background:rgba(255,255,255,.1); }
-  .ed-tip{ margin:5px 0 0; font-size:11.5px; line-height:1.5; color:rgba(247,234,212,.66); }
-  .ed-actions{ display:flex; gap:8px; margin-top:8px; }
+  .ed-tip{ margin:3px 0 0; font-size:11.5px; line-height:1.5; color:rgba(247,234,212,.66); }
+  .ed-actions{ display:flex; gap:8px; margin-top:6px; }
   .ed-actions button{ flex:1; padding:11px 6px; border-radius:12px; border:1px solid rgba(244,213,141,.5); font-family:var(--font-body); font-size:13.5px; font-weight:700; cursor:pointer; }
-  .ed-actions-main button{ padding:10px 6px; }
+  .ed-actions-main button{ padding:8px 6px; }
   #edLink{ flex:1.3; border:1px solid transparent; background:linear-gradient(180deg, #f7e0a4, #d6a94f); color:#3b2408; font-size:14.5px; font-weight:800; box-shadow:0 4px 14px rgba(214,169,79,.22); }
   #edApply{ background:transparent; color:var(--gold); }
   #edPng{ background:transparent; color:var(--gold); }
   #edShare{ background:transparent; color:rgba(247,234,212,.82); border-color:rgba(244,213,141,.34); }
-  .ed-actions-sub button{ padding:9px 6px; border-radius:11px; font-size:12.5px; }
-  .ed-linkbox{ display:flex; gap:6px; margin-top:6px; }
+  .ed-actions-sub button{ padding:7px 6px; border-radius:11px; font-size:12.5px; }
+  .ed-linkbox{ display:flex; gap:6px; margin-top:4px; }
   .ed-linkbox[hidden]{ display:none; }
   .ed-linkbox input{ flex:1; min-width:0; font-family:var(--font-body); font-size:12px; line-height:1.4; padding:8px 9px; color:#fff6e0; background:rgba(255,255,255,.06); border:1px solid rgba(244,213,141,.3); border-radius:9px; -webkit-user-select:all; user-select:all; }
   #edLinkSelect{ flex:0 0 auto; padding:0 12px; border-radius:9px; border:1px solid rgba(244,213,141,.45); background:transparent; color:var(--gold); font-family:var(--font-body); font-size:12px; font-weight:700; cursor:pointer; }
-  .ed-guide-key{ margin-top:6px; color:rgba(247,234,212,.88); }
-  .ed-sep{ border:0; border-top:1px solid rgba(244,213,141,.2); margin:9px 0 6px; }
-  #edSave{ width:100%; margin-top:0; padding:8px 6px; border-radius:11px; border:1px solid rgba(244,213,141,.34); background:transparent; color:rgba(247,234,212,.84); font-family:var(--font-body); font-size:12.5px; font-weight:700; cursor:pointer; }
+  .ed-card label.ed-check{ display:flex; align-items:center; justify-content:center; gap:6px; margin:4px 0 0; font-size:11.5px; line-height:1.2; letter-spacing:.01em; color:rgba(247,234,212,.9); cursor:pointer; }
+  .ed-card .ed-check input{ width:15px; height:15px; margin:0; padding:0; flex:none; accent-color:#d6a94f; }
+  .ed-guide-key{ margin-top:4px; color:rgba(247,234,212,.88); }
+  .ed-sep{ border:0; border-top:1px solid rgba(244,213,141,.2); margin:6px 0 4px; }
+  #edSave{ width:100%; margin-top:0; padding:6px 6px; border-radius:11px; border:1px solid rgba(244,213,141,.34); background:transparent; color:rgba(247,234,212,.84); font-family:var(--font-body); font-size:12.5px; font-weight:700; cursor:pointer; }
   .ed-guide{ margin:4px 0 0; font-size:11px; line-height:1.45; color:rgba(247,234,212,.80); text-align:center; word-break:keep-all; }
-  .ed-mini{ margin:5px 0 0; font-size:10.5px; color:rgba(247,234,212,.45); text-align:center; }
+  .ed-mini{ margin:3px 0 0; font-size:10.5px; color:rgba(247,234,212,.45); text-align:center; }
   #toast{ position:fixed; left:50%; bottom:86px; transform:translate(-50%, 16px); z-index:20; background:rgba(18,14,10,.92); color:#fbeecf; border:1px solid rgba(244,213,141,.4); padding:10px 16px; border-radius:999px; font-size:13.5px; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; max-width:88vw; text-align:center; }
   #toast.on{ opacity:1; transform:translate(-50%, 0); }
 </style>
@@ -317,11 +319,12 @@
       <button id="edLink" type="button">공유 링크 복사</button>
       <button id="edPng" type="button">이미지(PNG) 저장</button>
     </div>
+    <label class="ed-check" for="edWithNote"><input id="edWithNote" type="checkbox" checked><span>안내 문구 함께 복사</span></label>
     <div class="ed-linkbox" id="edLinkBox" hidden>
       <input id="edLinkInput" type="text" readonly value="" aria-label="공유 링크 (읽기 전용)">
       <button id="edLinkSelect" type="button">전체 선택</button>
     </div>
-    <p class="ed-guide ed-guide-key">긴 편지도 공유 링크 안에 안전하게 담기며 서버에 저장되지 않아요.</p>
+    <p class="ed-guide ed-guide-key" id="edGuideKey">긴 편지도 공유 링크 안에 안전하게 담기며 서버에 저장되지 않아요.</p>
     <div class="ed-actions ed-actions-sub">
       <button id="edApply" type="button">적용</button>
       <button id="edShare" type="button">이미지 공유</button>
@@ -349,6 +352,21 @@
   var GEN = 0;              // 타이핑 취소 토큰
   var state = "closed";     // closed | opening | open
   var typing = false;
+
+  /* ================= v7: 짧은 링크(Cloudflare Worker) 연동 설정 ================= */
+  /* 배포 후 Worker 주소(예: "https://season-card-shortlink.xxx.workers.dev")를 넣습니다.
+     비어 있으면(현재 기본값) 기존 v6 해시 공유 링크(#c=v2.…)만 사용합니다. */
+  var SHORTLINK_API_BASE = "https://season-card-shortlink.dskim4116.workers.dev";
+  var SHORTLINK_TTL_DAYS = 90;
+  var SHORTLINK_STATIC_BASE = "https://kim-daehyeun.github.io/season-card-2026/";
+  /* 이 페이지가 실사형(/real/)인지 — Worker가 주입한 초기 편지의 v: "real" 또는 /real/ 경로로 판별 */
+  var SHORTLINK_PAGE_VARIANT = (function(){
+    try{
+      var el = document.getElementById("__INITIAL_CARD__");
+      if(el){ var raw = JSON.parse(el.textContent || "{}"); if(raw && raw.v === "real") return "real"; }
+    }catch(e){}
+    return /\/real(\/|$)/.test(location.pathname) ? "real" : "";
+  })();
 
   /* ---------------- DOM ---------------- */
   var $ = function(id){ return document.getElementById(id); };
@@ -998,7 +1016,13 @@
     return out;
   }
   function shareBaseUrl(){
+    /* v7: Worker가 서빙한 /c/:id 페이지에서 해시 링크를 다시 만들 땐 정적 배포 주소를 기준으로 한다
+       (__INITIAL_CARD__ 가 해시보다 우선하므로 /c/:id#c=… 형태의 해시 링크가 되지 않게) */
     try{
+      if(document.getElementById("__INITIAL_CARD__") && SHORTLINK_STATIC_BASE){
+        var sb = SHORTLINK_STATIC_BASE.charAt(SHORTLINK_STATIC_BASE.length - 1) === "/" ? SHORTLINK_STATIC_BASE : SHORTLINK_STATIC_BASE + "/";
+        return sb + (SHORTLINK_PAGE_VARIANT === "real" ? "real/" : "");
+      }
       var u = new URL(location.href);
       u.hash = "";
       ["to", "theme", "edit"].forEach(function(k){ u.searchParams.delete(k); });
@@ -1064,15 +1088,75 @@
     box.hidden = false;
     try{ inp.scrollLeft = 0; }catch(e){}
   }
+  /* ================= v7: 짧은 링크(Worker /api/card) + 안내 문구 함께 복사 ================= */
+  function shortLinkBase(){
+    return String(SHORTLINK_API_BASE || "").trim().replace(/\/+$/, "");
+  }
+  function cardSharePayload(){
+    var cc = cur();
+    return encodePayload({ t: THEME, to: cc.to, ti: cc.title, s: cc.sub, b: cc.body.join("\n"), f: cc.from, d: cc.date });
+  }
+  async function requestShortLink(payload){
+    var base = shortLinkBase();
+    if(!base) return null;
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 8000) : null;
+    try{
+      var headers = { "Content-Type": "application/json" };
+      if(SHORTLINK_PAGE_VARIANT === "real") headers["X-Card-Variant"] = "real";
+      var res = await fetch(base + "/api/card", { method: "POST", headers: headers, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
+      if(timer) clearTimeout(timer);
+      if(!res || !res.ok) return null;
+      var data = await res.json();
+      if(!data || typeof data.url !== "string" || !/^https?:\/\//.test(data.url)) return null;
+      var days = (typeof data.expiresInDays === "number" && data.expiresInDays > 0) ? data.expiresInDays : SHORTLINK_TTL_DAYS;
+      return { url: data.url, id: (typeof data.id === "string" ? data.id : ""), expiresInDays: days };
+    }catch(e){
+      if(timer) clearTimeout(timer);
+      return null;
+    }
+  }
+  function buildShareMessage(cc, made){
+    var to = String((cc && cc.to) || "").trim();
+    var greet = to
+      ? ("💌 " + to + (/(께|님)$/.test(to) ? "" : "님") + "께 성탄·신년 편지가 도착했어요.")
+      : "💌 성탄·신년 편지가 도착했어요.";
+    var notice = (made && made.kind === "short")
+      ? "※ 링크를 받은 분은 누구나 열 수 있으며, " + SHORTLINK_TTL_DAYS + "일 뒤 자동 삭제돼요."
+      : "※ 링크를 받은 분은 누구나 열 수 있어요. (이 링크 안에 편지가 담겨 있어요)";
+    return greet + "\n아래 링크를 눌러 봉투를 열어 보세요!\n" + made.url + "\n\n" + notice;
+  }
+  function shortlinkGuideText(){
+    if(shortLinkBase()) return "짧은 링크로 전달되며, 링크를 받은 분은 누구나 열 수 있고 " + SHORTLINK_TTL_DAYS + "일 뒤 자동 삭제돼요.";
+    return "긴 편지도 공유 링크 안에 안전하게 담기며 서버에 저장되지 않아요.";
+  }
+  function refreshShortlinkGuide(){
+    var g = document.getElementById("edGuideKey");
+    if(g) g.textContent = shortlinkGuideText();
+  }
   async function copyShareLink(){
     readEditor();
     var cc = cur();
     elTitle.textContent = cc.title; elSub.textContent = cc.sub; fitTitle();
     toast("공유 링크를 만드는 중…");
-    var made = await buildShareLink();
+    var payload = cardSharePayload();
+    var made = null;
+    var shortRes = await requestShortLink(payload);
+    if(shortRes){
+      made = { url: shortRes.url, kind: "short", id: shortRes.id, expiresInDays: shortRes.expiresInDays, payload: payload };
+    } else {
+      made = await buildShareLink();   /* API 미설정·실패 → 기존 v6 해시 링크로 안전 폴백 */
+      made.kind = "hash";
+    }
     showLinkBox(made.url);
-    var ok = await copyText(made.url);
-    toast(ok ? "공유 링크가 복사됐어요! 카톡에 붙여 넣으세요" : "링크를 길게 눌러 전체 선택 후 복사해 주세요");
+    var withNoteEl = document.getElementById("edWithNote");
+    var withNote = !withNoteEl || withNoteEl.checked;
+    var copyStr = withNote ? buildShareMessage(cc, made) : made.url;
+    var ok = await copyText(copyStr);
+    if(!ok) toast("링크를 길게 눌러 전체 선택 후 복사해 주세요");
+    else if(withNote) toast("안내 문구와 링크가 복사됐어요! 카톡에 붙여 넣으세요");
+    else toast("공유 링크가 복사됐어요! 카톡에 붙여 넣으세요");
+    made.copied = copyStr; made.withNote = withNote;
     return made;
   }
 
@@ -1423,6 +1507,7 @@
   /* ---------------- 시작 ---------------- */
   FX.setKind(kindOf(THEME));
   applyTheme(THEME);
+  refreshShortlinkGuide();
 
   try {
     var q = new URLSearchParams(location.search);
@@ -1441,8 +1526,30 @@
     }
   } catch(e) {}
 
+  /* v7: 짧은 링크 — Worker가 주입한 초기 편지(__INITIAL_CARD__)가 있으면 #c= 해시보다 우선한다.
+     초기 편지도 해시도 없으면 기존 기본 샘플 그대로. */
+  function readInitialCard(){
+    var el = document.getElementById("__INITIAL_CARD__");
+    if(!el) return null;
+    try{
+      var raw = JSON.parse(el.textContent || "{}");
+      if(!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+      var p = sanitizeDecoded(raw);
+      if(!p || Object.keys(p).length === 0) return null;
+      return p;
+    }catch(e){ return null; }
+  }
+  function applyInitialCardFromDocument(){
+    var p = readInitialCard();
+    if(!p) return Promise.resolve({ ok: false, skipped: true });
+    applyPayload(p);
+    return Promise.resolve({ ok: true, source: "initial", payload: p });
+  }
   /* v6: 해시 공유 링크(#c=v1|v2.payload) 복원 — 해시에 to 가 있으면 ?to= 보다 우선 */
-  shareReady = applyHashFromLocation();
+  shareReady = applyInitialCardFromDocument().then(function(r){
+    if(r && r.ok) return r;
+    return applyHashFromLocation();
+  });
   window.addEventListener("hashchange", function(){ shareReady = applyHashFromLocation(); });
 
   // 자동 확인용
@@ -1450,7 +1557,11 @@
     getState:function(){ return state; }, isTyping:function(){ return typing; }, cur:cur, edits:function(){ return edits; },
     audio:CardAudio, fx:FX, png:renderCardCanvas,
     share:{ encode:buildShareLink, decode:decodeShareHash, applyHash:applyHashFromLocation, copy:copyShareLink,
-      ready:function(){ return shareReady; }, baseUrl:shareBaseUrl },
+      ready:function(){ return shareReady; }, baseUrl:shareBaseUrl,
+      setApiBase:function(b){ SHORTLINK_API_BASE = String(b || ""); refreshShortlinkGuide(); return SHORTLINK_API_BASE; },
+      apiBase:function(){ return shortLinkBase(); },
+      message:function(made){ return buildShareMessage(cur(), made); },
+      initial:function(){ return readInitialCard(); } },
     editor:{ open:openEditor, close:closeEditor, apply:applyEdits,
       fields:{ to:f_to, from:f_from, body:f_body, title:f_title, sub:f_sub } } };
 })();

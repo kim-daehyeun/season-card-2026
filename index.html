@@ -221,6 +221,10 @@
   #edPng{ background:transparent; color:var(--gold); }
   #edShare{ background:transparent; color:rgba(247,234,212,.82); border-color:rgba(244,213,141,.34); }
   .ed-actions-sub button{ padding:7px 6px; border-radius:11px; font-size:12.5px; }
+  .ed-date-row{ display:flex; gap:6px; align-items:stretch; }
+  .ed-date-row input{ flex:1; min-width:0; width:auto; }
+  #edDateToday{ flex:0 0 auto; padding:0 14px; border-radius:10px; border:1px solid rgba(244,213,141,.45); background:rgba(255,255,255,.06); color:var(--gold); font-family:var(--font-body); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; -webkit-appearance:none; appearance:none; }
+  #edDateToday:active{ transform:scale(.96); }
   .ed-linkbox{ display:flex; gap:6px; margin-top:4px; }
   .ed-linkbox[hidden]{ display:none; }
   .ed-linkbox input{ flex:1; min-width:0; font-family:var(--font-body); font-size:12px; line-height:1.4; padding:8px 9px; color:#fff6e0; background:rgba(255,255,255,.06); border:1px solid rgba(244,213,141,.3); border-radius:9px; -webkit-user-select:all; user-select:all; }
@@ -314,6 +318,11 @@
     <input id="f_title" type="text" autocomplete="off">
     <label for="f_sub">한 줄 소개</label>
     <input id="f_sub" type="text" autocomplete="off">
+    <label for="f_date">날짜</label>
+    <div class="ed-date-row">
+      <input id="f_date" type="text" autocomplete="off" placeholder="예: 2026. 12. 26">
+      <button id="edDateToday" type="button" aria-label="오늘 날짜로 채우기">오늘</button>
+    </div>
     <p class="ed-tip">바꾼 내용은 지금 카드에 바로 반영돼요. <b>적용</b>을 누르면 편지가 처음부터 다시 써 내려갑니다.</p>
     <div class="ed-actions ed-actions-main">
       <button id="edLink" type="button">공유 링크 복사</button>
@@ -352,6 +361,12 @@
   var GEN = 0;              // 타이핑 취소 토큰
   var state = "closed";     // closed | opening | open
   var typing = false;
+
+  /* v8: 작성하는 날 = 브라우저 로컬 오늘 날짜 (기존 카드 표기와 같은 YYYY. M. D 형식, 월·일 앞 0 없음) */
+  function todayDateStr(){
+    var d = new Date();
+    return d.getFullYear() + ". " + (d.getMonth() + 1) + ". " + d.getDate();
+  }
 
   /* ================= v7: 짧은 링크(Cloudflare Worker) 연동 설정 ================= */
   /* 배포 후 Worker 주소(예: "https://season-card-shortlink.xxx.workers.dev")를 넣습니다.
@@ -912,23 +927,22 @@
   }
 
   /* ---------------- 편집 모드 ---------------- */
-  var f_to = $("f_to"), f_from = $("f_from"), f_body = $("f_body"), f_title = $("f_title"), f_sub = $("f_sub");
+  var f_to = $("f_to"), f_from = $("f_from"), f_body = $("f_body"), f_title = $("f_title"), f_sub = $("f_sub"), f_date = $("f_date");
   function fillEditor(){
     var cc = cur();
     f_to.value = cc.to; f_from.value = cc.from; f_body.value = cc.body.join("\n");
-    f_title.value = cc.title; f_sub.value = cc.sub;
+    f_title.value = cc.title; f_sub.value = cc.sub; f_date.value = cc.date;
   }
   function openEditor(){ fillEditor(); editor.hidden = false; }
   function closeEditor(){ editor.hidden = true; }
   function readEditor(){
-    var prev = edits[THEME] || {};
     var rawBody = f_body.value.replace(/\r/g, "");
     var lines = rawBody.split("\n").map(function(s){ return s.trim(); }).filter(function(s,i,a){ return s.length>0 || (i>0 && i<a.length-1); });
     var joined = lines.join("\n");
     if(joined.length > 1200){ joined = Array.from(joined).slice(0, 1200).join(""); lines = joined.split("\n"); }
     edits[THEME] = { to: f_to.value.trim() || "소중한 분께", from: f_from.value.trim() || "마음을 담아 드림",
       body: lines, title: (f_title.value.trim() || baseCfg(THEME).title), sub: f_sub.value.trim(),
-      date: prev.date != null ? prev.date : baseCfg(THEME).date };
+      date: f_date.value.trim() || todayDateStr() };
     if(edits[THEME].body.length === 0) edits[THEME].body = [""];
     updateEnvTo();
   }
@@ -936,12 +950,14 @@
     readEditor();
     var cc = cur();
     elTitle.textContent = cc.title; elSub.textContent = cc.sub; fitTitle();
+    dateText.textContent = cc.date;
     if(state === "open"){ startLetter(); } else { openCard(); }
   }
   $("btnEdit").addEventListener("click", function(e){ e.stopPropagation(); body.classList.remove("show-picks"); openEditor(); });
   $("edClose").addEventListener("click", closeEditor);
   editor.addEventListener("click", function(e){ if(e.target === editor) closeEditor(); });
   $("edApply").addEventListener("click", function(){ applyEdits(); closeEditor(); });
+  $("edDateToday").addEventListener("click", function(e){ e.preventDefault(); f_date.value = todayDateStr(); try{ f_date.focus(); }catch(e2){} });
   $("edPng").addEventListener("click", function(){ readEditor(); var cc = cur(); elTitle.textContent = cc.title; elSub.textContent = cc.sub; fitTitle(); exportPNG("download"); });
   $("edShare").addEventListener("click", function(){ readEditor(); var cc = cur(); elTitle.textContent = cc.title; elSub.textContent = cc.sub; fitTitle(); shareCard(); });
   $("edLink").addEventListener("click", function(){ copyShareLink(); });
@@ -1473,7 +1489,7 @@
     var ed = root.querySelector("#editor"); if(ed) ed.setAttribute("hidden", "");
     var ph = root.querySelector("#cardPhoto"); if(ph){ ph.removeAttribute("style"); }
     var cc = cur();
-    var dump = { start: THEME, themes: {} };
+    var dump = { start: THEME, keepDate: true, themes: {} };
     THEME_IDS.forEach(function(id){
       var s = CFG.themes[id], e = edits[id] || {};
       dump.themes[id] = { kind: s.kind, label: s.label, short: s.short, envText: s.envText,
@@ -1505,6 +1521,20 @@
   setU();
 
   /* ---------------- 시작 ---------------- */
+  /* v8: 새 카드는 오늘 날짜가 기본. 공유 링크(__INITIAL_CARD__·#c=)로 받은 카드와
+     HTML로 저장해 둔 카드(keepDate)는 저장된 날짜를 그대로 쓴다. */
+  function setTodayDefaultDates(){
+    var t = todayDateStr();
+    THEME_IDS.forEach(function(id){ CFG.themes[id].date = t; });
+  }
+  function hasSharedCardSource(){
+    try{
+      if(document.getElementById("__INITIAL_CARD__")) return true;
+      if(/^#c=/.test(location.hash || "")) return true;
+    }catch(e){}
+    return false;
+  }
+  if(!hasSharedCardSource() && !CFG.keepDate) setTodayDefaultDates();
   FX.setKind(kindOf(THEME));
   applyTheme(THEME);
   refreshShortlinkGuide();
@@ -1549,6 +1579,11 @@
   shareReady = applyInitialCardFromDocument().then(function(r){
     if(r && r.ok) return r;
     return applyHashFromLocation();
+  }).then(function(r){
+    if(!(r && r.ok) && !CFG.keepDate){
+      setTodayDefaultDates(); applyTheme(THEME, false, true);
+    }
+    return r;
   });
   window.addEventListener("hashchange", function(){ shareReady = applyHashFromLocation(); });
 
@@ -1563,7 +1598,8 @@
       message:function(made){ return buildShareMessage(cur(), made); },
       initial:function(){ return readInitialCard(); } },
     editor:{ open:openEditor, close:closeEditor, apply:applyEdits,
-      fields:{ to:f_to, from:f_from, body:f_body, title:f_title, sub:f_sub } } };
+      fields:{ to:f_to, from:f_from, body:f_body, title:f_title, sub:f_sub, date:f_date }, today:todayDateStr } };
+  window.__cardTest = window.__letter;
 })();
 </script>
 </body>

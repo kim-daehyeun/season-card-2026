@@ -1134,9 +1134,11 @@
   }
   function buildShareMessage(cc, made){
     var to = String((cc && cc.to) || "").trim();
-    var greet = to
-      ? ("💌 " + to + (/(께|님)$/.test(to) ? "" : "님") + "께 신년 편지가 도착했어요.")
-      : "💌 신년 편지가 도착했어요.";
+    var greet;
+    if(!to) greet = "💌 신년 편지가 도착했어요.";
+    else if(/께$/.test(to)) greet = "💌 " + to + " 신년 편지가 도착했어요.";
+    else if(/님$/.test(to)) greet = "💌 " + to + "께 신년 편지가 도착했어요.";
+    else greet = "💌 " + to + "님께 신년 편지가 도착했어요.";
     var notice = (made && made.kind === "short")
       ? "※ 링크를 받은 분은 누구나 열 수 있으며, " + SHORTLINK_TTL_DAYS + "일 뒤 자동 삭제돼요."
       : "※ 링크를 받은 분은 누구나 열 수 있어요. (이 링크 안에 편지가 담겨 있어요)";

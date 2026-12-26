@@ -122,12 +122,17 @@
 
   /* ================= 카드 (v3: 세로 흐름 · 풀블리드) ================= */
   /* v3: 스크롤 영역을 상단 툴바 아래에서 시작해 아주 긴 편지를 내려 읽어도 툴바와 겹치지 않는다 */
-  .card{ position:absolute; top:calc(max(8px, env(safe-area-inset-top)) + 58px); left:0; right:0; bottom:0; display:flex; align-items:flex-start; justify-content:center; padding:6px 10px 18px; opacity:0; pointer-events:none; transform:scale(.93) translateY(22px); transition:opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+  .card{ position:absolute; top:calc(max(8px, env(safe-area-inset-top)) + 58px); left:0; right:0; bottom:0; display:flex; align-items:flex-start; justify-content:center; padding:10px 10px calc(22px + env(safe-area-inset-bottom)); opacity:0; pointer-events:none; transform:scale(.93) translateY(22px); transition:opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; scroll-padding-top:10px; scroll-padding-bottom:calc(22px + env(safe-area-inset-bottom)); }
   @supports (align-items: safe center){ .card{ align-items: safe center; } }
   body.opened .card{ opacity:1; pointer-events:auto; transform:none; }
   .card-inner{ --u:400px; position:relative; flex:0 0 auto; width:min(92vw, 460px, calc(96dvh * .8)); min-height:calc(var(--u) * 1.25); display:flex; flex-direction:column; border-radius:calc(var(--u) * .022); overflow:hidden; background:#111; box-shadow:0 34px 80px -22px rgba(0,0,0,.85), 0 0 0 1px rgba(244,213,141,.5), 0 0 0 6px rgba(8,10,22,.35), 0 0 60px rgba(255,170,90,.14); cursor:pointer; font-family:var(--font-body); }
   .card-photo{ position:absolute; inset:0; background-image:var(--photo); background-size:cover; background-position:center; transform:scale(1.0); transition:transform 20s linear; z-index:0; }
   body.opened .card-photo{ transform:scale(1.06); }
+  /* v9: 장문 편지(is-long) — 사진은 툴바 아래 보이는 카드 창에 고정(cover)해 글을 내려도 구도가 끊기지 않는다 */
+  .card-inner.is-long{ background:linear-gradient(180deg, #0a0d17 0%, #070a12 100%); }
+  body.long-letter .card{ padding-top:0; padding-bottom:env(safe-area-inset-bottom); transition:opacity .55s ease; }
+  body.opened .card-inner.is-long .card-photo{ position:fixed; top:calc(max(8px, env(safe-area-inset-top)) + 58px); bottom:env(safe-area-inset-bottom); left:calc(50% - var(--u) / 2); width:var(--u); height:auto; transform:none; transition:none;
+    border-radius:calc(var(--u) * .022); }
 
   /* v2 스크림: 편지지 박스 대신 사진 위에 까는 경계선 없는 은은한 어두운 그라데이션 (Pillow 렌더와 동일) */
   .scrim{ position:absolute; inset:0; pointer-events:none; z-index:1; }
@@ -166,6 +171,12 @@
   .letter.dense{ line-height:1.52; }
   .letter .ln{ white-space:pre-wrap; min-height:1.575em; }
   .letter.dense .ln{ min-height:1.52em; }
+  /* v9: 장문 편지 — 빈 줄은 문단 여백, 긴 글은 줄 간격 1.7배로 여유 있게 */
+  .letter .ln.gap{ min-height:0; height:.6em; }
+  .letter.dense .ln.gap{ min-height:0; height:.55em; }
+  .letter.long{ line-height:1.7; }
+  .letter.long .ln{ min-height:1.7em; }
+  .letter.long .ln.gap{ min-height:0; height:.8em; }
   .cursor{ display:inline-block; width:calc(var(--u) * .0034); height:calc(var(--u) * .040); background:#ffeac2; box-shadow:0 0 6px rgba(8,10,18,.6); margin-left:calc(var(--u) * .002); vertical-align:-14%; animation:blink 1.05s steps(1) infinite; border-radius:1px; }
   @keyframes blink{ 0%,58%{ opacity:1; } 59%,100%{ opacity:.15; } }
 
@@ -234,7 +245,8 @@
   .ed-close{ width:28px; height:28px; border-radius:50%; border:1px solid rgba(244,213,141,.3); background:transparent; color:#f7ead4; font-size:15px; cursor:pointer; }
   .ed-card label{ display:block; font-size:12px; letter-spacing:.06em; color:rgba(244,213,141,.85); margin:3px 0 2px; }
   .ed-card input, .ed-card textarea{ width:100%; font-family:var(--font-serif); font-size:15px; line-height:1.55; color:#fffaf0; background:rgba(255,255,255,.07); border:1px solid rgba(244,213,141,.24); border-radius:10px; padding:7px 10px; outline:none; resize:vertical; -webkit-user-select:text; user-select:text; touch-action:manipulation; }
-  .ed-card textarea{ min-height:116px; }
+  .ed-card textarea{ min-height:186px; line-height:1.65; }
+  .ed-sub{ margin:4px 0 0; font-size:11.5px; line-height:1.5; color:rgba(244,213,141,.82); letter-spacing:-.01em; word-break:keep-all; }
   .ed-card input:focus, .ed-card textarea:focus{ border-color:rgba(244,213,141,.7); background:rgba(255,255,255,.1); }
   .ed-tip{ margin:3px 0 0; font-size:11.5px; line-height:1.5; color:rgba(247,234,212,.66); }
   .ed-actions{ display:flex; gap:8px; margin-top:6px; }
@@ -340,8 +352,9 @@
     <input id="f_to" type="text" autocomplete="off">
     <label for="f_from">보내는 분</label>
     <input id="f_from" type="text" autocomplete="off">
-    <label for="f_body">편지 본문 (한 줄에 한 줄씩 쓰시면 그대로 줄이 나뉩니다)</label>
-    <textarea id="f_body" rows="8"></textarea>
+    <label for="f_body">편지 본문 (한 줄에 한 줄씩 · 빈 줄은 문단 여백)</label>
+    <textarea id="f_body" rows="8" placeholder="짧은 축하 문구부터 긴 편지까지 자유롭게 써 보세요"></textarea>
+    <p class="ed-sub" id="edBodyHint">짧은 축하 문구부터 긴 편지까지 자유롭게 써 보세요</p>
     <label for="f_title">제목 (사진 위 큰 글씨)</label>
     <input id="f_title" type="text" autocomplete="off">
     <label for="f_sub">한 줄 소개</label>
@@ -875,29 +888,48 @@
     return gen === GEN;
   }
 
+  /* v9: 장문 기준 — 14줄 이상 또는 520자 이상이면 장문(.long). 빈 줄은 문단 여백(.ln.gap)으로 살린다 */
+  var LONG_MIN_LINES = 14, LONG_MIN_CHARS = 520;
+  function letterStats(lines){
+    var non = 0, chars = 0;
+    lines.forEach(function(x){ var t = String(x == null ? "" : x).trim(); if(t){ non++; chars += t.length; } });
+    return { non: non, chars: chars, isLong: (non >= LONG_MIN_LINES) || (chars >= LONG_MIN_CHARS) };
+  }
+  function bodyLinesOf(cc){
+    var lines = (cc.body || []).map(function(x){ return String(x == null ? "" : x); });
+    var any = false;
+    for(var i = 0; i < lines.length; i++){ if(lines[i].trim().length > 0){ any = true; break; } }
+    return any ? lines : [""];
+  }
   function buildLetterLines(lines){
     letterBody.textContent = "";
-    var hostList = [];
+    var hostList = [], st = letterStats(lines);
     lines.forEach(function(ln){
       var d = document.createElement("div"); d.className = "ln";
+      if(String(ln).trim().length === 0){ d.className = "ln gap"; d.setAttribute("aria-hidden", "true"); letterBody.appendChild(d); hostList.push(null); return; }
       var t = document.createElement("span"); t.className = "txt"; d.appendChild(t);
       letterBody.appendChild(d); hostList.push(t);
     });
-    letterBody.classList.toggle("dense", lines.length >= 11);
+    letterBody.classList.toggle("long", st.isLong);
+    letterBody.classList.toggle("dense", !st.isLong && st.non >= 11);
+    cardInner.classList.toggle("is-long", st.isLong);
+    body.classList.toggle("long-letter", st.isLong);
     return hostList;
   }
 
+  var followTyping = true;
   async function startLetter(){
     var gen = ++GEN;
     typing = true;
+    followTyping = true;
     var cc = cur();
     clearText();
     // 헤더/편지지 등장 애니메이션 재시작
     body.classList.remove("opened"); void body.offsetWidth; body.classList.add("opened");
-    var lines = cc.body.filter(function(x){ return String(x).trim().length > 0; });
-    if(lines.length === 0) lines = [""];
+    var lines = bodyLinesOf(cc);
     var hosts = buildLetterLines(lines);
     fitBodyFont();
+    card.scrollTop = 0;
 
     await sleep(1150, gen); if(gen !== GEN) return;
     toLab.classList.add("lit");
@@ -910,7 +942,12 @@
     var per = Math.max(34, Math.min(62, Math.round(9500 / Math.max(1, total))));
     for(var i=0; i<lines.length; i++){
       if(gen !== GEN) return;
-      if(!await typeChars(hosts[i], lines[i], per, gen)) return;
+      if(hosts[i]){
+        if(!await typeChars(hosts[i], lines[i], per, gen)) return;
+        if(followTyping && letterBody.classList.contains("long") && card.scrollHeight > card.clientHeight){
+          card.scrollTop = card.scrollHeight;
+        }
+      }
       await sleep(150, gen); if(gen !== GEN) return;
     }
     await sleep(260, gen); if(gen !== GEN) return;
@@ -931,10 +968,9 @@
     toLab.classList.add("lit"); divider.classList.add("lit");
     toName.textContent = cc.to;
     sigName.textContent = cc.from;
-    var lines = cc.body.filter(function(x){ return String(x).trim().length > 0; });
-    if(lines.length === 0) lines = [""];
+    var lines = bodyLinesOf(cc);
     var hosts = buildLetterLines(lines);
-    hosts.forEach(function(h, i){ h.textContent = lines[i]; });
+    hosts.forEach(function(h, i){ if(h) h.textContent = lines[i]; });
     fitBodyFont();
     dateText.classList.add("on"); seal2.classList.add("on");
     removeCursor();
@@ -967,13 +1003,15 @@
   function closeCard(){
     if(state !== "open") return;
     GEN++; typing = false;
-    body.classList.remove("opened", "show-picks");
+    body.classList.remove("opened", "show-picks", "long-letter");
     state = "closed";
     FX.setSnow(0);
     cardPhoto.style.transform = "";
     card.scrollTop = 0;
   }
   envelope.addEventListener("click", openCard);
+  card.addEventListener("touchstart", function(){ followTyping = false; }, {passive:true});
+  card.addEventListener("wheel", function(){ followTyping = false; }, {passive:true});
   card.addEventListener("click", function(e){
     if(state !== "open") return;
     var sel = window.getSelection && window.getSelection();
@@ -1323,32 +1361,42 @@
     var PEN = "'Nanum Pen Script','NanumPenScript','Segoe Script','Noto Serif KR','Noto Serif CJK KR','Batang',serif";
 
     // 1) 본문 줄 수를 먼저 재서 글자 크기·줄 간격을 정한다 (서명·도장·날짜 자리 계산 전)
-    var bodySrc = cc.body.filter(function(x){ return String(x).trim().length > 0; });
+    // v9: 빈 줄은 문단 여백으로 살리고, 장문(14줄 이상·520자 이상)은 줄 간격 1.7배로 여유 있게
+    var bodySrc = (cc.body || []).map(function(x){ return String(x == null ? "" : x).trim(); });
+    while(bodySrc.length && !bodySrc[0]) bodySrc.shift();
+    while(bodySrc.length && !bodySrc[bodySrc.length - 1]) bodySrc.pop();
     if(bodySrc.length === 0) bodySrc = [""];
+    var nonBlank = 0, bodyChars = 0;
+    bodySrc.forEach(function(ln){ if(ln){ nonBlank++; bodyChars += ln.length; } });
+    var longBody = nonBlank >= 14 || bodyChars >= 520;
     var tx0 = 142, maxW = 796, y0 = 500, availBottom = 1128;
-    var size, lh, wrapped;
+    var size, lh, wrapped, bodyH;
     function layoutBody(sz){
       g.font = sz + "px " + SERIF;
-      var lh2 = sz >= 39 ? 59 : Math.max(34, Math.round(sz * 1.513));
-      var wr = [];
-      bodySrc.forEach(function(ln){ wrapLine(g, ln, maxW).forEach(function(w){ wr.push(w); }); });
-      return { lh: lh2, wrapped: wr };
+      var lh2 = longBody ? Math.round(sz * 1.7) : (sz >= 39 ? 59 : Math.max(34, Math.round(sz * 1.513)));
+      var gapH = Math.round(sz * (longBody ? 0.8 : 0.6));
+      var wr = [], hh = 0;
+      bodySrc.forEach(function(ln){
+        if(!ln){ if(wr.length){ wr.push({ gap: gapH }); hh += gapH; } return; }
+        wrapLine(g, ln, maxW).forEach(function(w){ wr.push({ text: w }); hh += lh2; });
+      });
+      return { lh: lh2, wrapped: wr, height: hh };
     }
     var MAXSIZE = 39, MINSIZE = 30;
     size = MAXSIZE;
     while(size > MINSIZE){
       var t = layoutBody(size);
-      lh = t.lh; wrapped = t.wrapped;
-      if(y0 + wrapped.length * lh <= availBottom) break;
+      lh = t.lh; wrapped = t.wrapped; bodyH = t.height;
+      if(y0 + bodyH <= availBottom) break;
       size -= 1;
     }
     if(size === MINSIZE){
       var t2 = layoutBody(MINSIZE);
-      lh = t2.lh; wrapped = t2.wrapped;
+      lh = t2.lh; wrapped = t2.wrapped; bodyH = t2.height;
     }
 
     // 2) 본문 끝 아래로 서명·날짜·도장 자리를 잡는다 — 본문이 길면 캔버스 높이를 늘린다 (겹침 0)
-    var bodyEnd = y0 + wrapped.length * lh;
+    var bodyEnd = y0 + bodyH;
     var sigTop = Math.max(1142, bodyEnd + 62);
     var dateTop = sigTop + 86;
     var H = Math.max(1350, dateTop + 30 + 66);
@@ -1458,8 +1506,12 @@
     // 본문
     g.font = size + "px " + SERIF; g.textAlign = "left"; g.textBaseline = "top";
     inkText(CREAM, function(){
+      var yy = y0;
       for(var r1 = 0; r1 < wrapped.length; r1++){
-        g.fillText(wrapped[r1], tx0, y0 + r1 * lh + 2);
+        var it = wrapped[r1];
+        if(it.gap != null){ yy += it.gap; continue; }
+        g.fillText(it.text, tx0, yy + 2);
+        yy += lh;
       }
     }, false);
 
@@ -1502,7 +1554,7 @@
     g.fillText("© goldland", W - 46, H - 28);
     g.restore();
 
-    cv.__layout = { W: W, H: H, size: size, lh: lh, lines: wrapped.length, bodyEnd: bodyEnd, sigTop: sigTop, dateTop: dateTop };
+    cv.__layout = { W: W, H: H, size: size, lh: lh, lines: wrapped.filter(function(it){ return it.gap == null; }).length, gaps: wrapped.filter(function(it){ return it.gap != null; }).length, long: longBody, bodyEnd: bodyEnd, sigTop: sigTop, dateTop: dateTop };
     return cv;
   }
 

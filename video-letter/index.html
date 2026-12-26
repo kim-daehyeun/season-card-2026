@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<!--
+  © goldland · 영상편지 카드 (바다 일출 · 가을 단풍) — 공개 템플릿 · 2026-12-26
+  · 봉투를 터치하면 6초 무음 루프 영상 위로 편지가 펼쳐집니다.
+  · 테마 2종(🌅 바다 일출 / 🍁 가을 단풍) · 받는 분·제목·부제·본문·보내는 분·날짜 실시간 편집
+  · 영상: assets/video_sunrise.mp4 · assets/video_autumn.mp4 (1280×720 · 6.03초 · H.264 · 무음)
+  · 공개 주소: https://kim-daehyeun.github.io/season-card-2026/video-letter/
+  · '영상편지 주소 복사' 버튼 → 이 페이지 주소를 클립보드로 복사 (카톡·문자 공유용)
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120b12">
+<meta name="description" content="goldland 영상편지 카드 — 봉투를 터치하면 바다 일출·가을 단풍 영상 위로 편지가 열립니다.">
+<title>goldland 영상편지 카드 · 바다 일출 · 가을 단풍</title>
+<style>
+  @font-face{ font-family:'Hahmlet'; src:url('assets/fonts/Hahmlet-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face{ font-family:'Noto Serif KR'; src:url('assets/fonts/NotoSerifKR-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face{ font-family:'Nanum Pen Script'; src:url('assets/fonts/NanumPen.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+
+  :root{
+    --gold:#ffd896;
+    --font-title:'Hahmlet','Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','AppleMyungjo','Batang','바탕',Georgia,serif;
+    --font-serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','AppleMyungjo','Batang','바탕',Georgia,serif;
+    --font-sans:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --font-pen:'Nanum Pen Script','NanumPenScript','Segoe Script',cursive;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; height:100%; }
+  body{
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+    font-family:var(--font-sans);
+    -webkit-tap-highlight-color:transparent;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ================= 테마 색 ================= */
+  body.theme-sunrise{
+    --gold:#ffd896; --gold-soft:#ffe6b8; --ink-glow:rgba(255,186,96,.36);
+    background: radial-gradient(120% 86% at 50% 38%, #5a3320 0%, #2c1820 46%, #080510 100%);
+    --env-a:#f9e4ab; --env-b:#e3ae60; --env-c:#b07834; --env-edge:rgba(112,66,20,.34);
+    --fl-a:#fdebba; --fl-b:#edc074; --fl-c:#c98f46;
+    --pk-a:#f2d391; --pk-b:#dca658; --pk-c:#b47c38;
+    --env-ink:#6d420f; --env-soft:#94662b;
+    --seal-a:#e2544c; --seal-b:#7c151a; --seal-ink:#ffe8b2;
+    --scrim: linear-gradient(180deg, rgba(9,9,20,.70) 0%, rgba(9,9,20,.52) 26%, rgba(9,9,20,.60) 58%, rgba(6,7,16,.90) 100%);
+  }
+  body.theme-autumn{
+    --gold:#ffd7a4; --gold-soft:#ffe8c8; --ink-glow:rgba(255,150,86,.30);
+    background: radial-gradient(120% 86% at 50% 38%, #5b2a1a 0%, #2e140e 46%, #090403 100%);
+    --env-a:#f7e5c3; --env-b:#dcb47c; --env-c:#a56f3c; --env-edge:rgba(104,58,22,.36);
+    --fl-a:#fbeccd; --fl-b:#e6c28c; --fl-c:#bb8852;
+    --pk-a:#f0d8ae; --pk-b:#d3aa72; --pk-c:#a67241;
+    --env-ink:#693c13; --env-soft:#8f602f;
+    --seal-a:#cf5a36; --seal-b:#6e1f10; --seal-ink:#ffe6c2;
+    --scrim: linear-gradient(180deg, rgba(14,10,8,.80) 0%, rgba(14,10,8,.66) 30%, rgba(12,8,6,.70) 58%, rgba(8,5,4,.90) 100%);
+  }
+
+  /* ================= 배경 영상 + 스크림 ================= */
+  .bg-video{
+    position:fixed; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:56% 50%;
+    z-index:0; opacity:0; transition:opacity 1.1s ease;
+    pointer-events:none;
+  }
+  body.theme-autumn .bg-video{ object-position:50% 50%; }
+  body.opening .bg-video, body[data-state="open"] .bg-video{ opacity:1; }
+
+  .scrim{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:var(--scrim);
+    opacity:0; transition:opacity 1.1s ease;
+  }
+  .scrim::after{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(120% 82% at 50% 42%, rgba(0,0,0,0) 38%, rgba(0,0,0,.42) 100%);
+  }
+  body.opening .scrim, body[data-state="open"] .scrim{ opacity:1; }
+
+  /* ================= 상단 바 (테마 탭 · 재생/일시정지 · 편집) ================= */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:40;
+    display:flex; justify-content:center;
+    padding: calc(12px + var(--safe-top)) 10px 0;
+    pointer-events:none;
+  }
+  .bar{
+    pointer-events:auto;
+    display:flex; align-items:center; gap:5px;
+    padding:5px 6px;
+    border-radius:999px;
+    background:rgba(12,11,18,.46);
+    border:1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    backdrop-filter:blur(14px) saturate(1.25);
+    box-shadow:0 10px 28px rgba(0,0,0,.38);
+  }
+  .tabs{ display:flex; align-items:center; gap:2px; }
+  .tab{
+    -webkit-appearance:none; appearance:none; border:0; background:transparent;
+    font-family:var(--font-sans); font-size:12.5px; font-weight:600; letter-spacing:.01em;
+    color:rgba(255,244,226,.72);
+    padding:8px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    transition: color .25s ease, background .25s ease, box-shadow .25s ease;
+  }
+  .tab:hover{ color:#fff8ea; }
+  .tab.is-active{
+    color:#2b1a08;
+    background:linear-gradient(180deg, #ffe4a8, #e8b660);
+    box-shadow:0 4px 12px rgba(232,182,96,.32), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .bar-sep, .act{ display:none; }
+  body.opening .bar-sep, body[data-state="open"] .bar-sep{
+    display:block; width:1px; height:20px; background:rgba(255,255,255,.2); margin:0 2px;
+  }
+  body.opening .act, body[data-state="open"] .act{
+    display:inline-flex; align-items:center; justify-content:center; gap:3px;
+    -webkit-appearance:none; appearance:none;
+    border:0; background:rgba(255,255,255,.08);
+    color:#fff1d8; font-family:var(--font-sans); font-size:12.5px; font-weight:600;
+    height:32px; padding:0 10px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    transition:background .2s ease;
+  }
+  body.opening .act:hover, body[data-state="open"] .act:hover{ background:rgba(255,255,255,.16); }
+  #playToggle{ width:34px; padding:0; font-size:13px; }
+
+  /* ================= 봉투 화면 ================= */
+  .env-view{
+    position:fixed; inset:0; z-index:20;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: calc(74px + var(--safe-top)) 20px calc(56px + var(--safe-bottom));
+    transition: opacity .5s ease .12s, visibility 0s linear .62s;
+  }
+  body.opening .env-view, body[data-state="open"] .env-view{
+    opacity:0; visibility:hidden; pointer-events:none;
+  }
+  .env-kicker{
+    margin:0 0 30px;
+    font-family:var(--font-sans); font-size:10.5px; font-weight:700;
+    letter-spacing:.34em; text-indent:.34em;
+    color:rgba(255,226,176,.78);
+    text-shadow:0 1px 8px rgba(0,0,0,.4);
+  }
+  .envelope{
+    position:relative; display:block;
+    width:min(84vw, 352px);
+    aspect-ratio:1.42;
+    margin:0; padding:0; border:0; background:none;
+    font:inherit; color:inherit; cursor:pointer;
+    -webkit-appearance:none; appearance:none;
+    perspective:1200px;
+    animation:floaty 5.4s ease-in-out infinite;
+  }
+  .envelope:focus-visible{ outline:2px solid var(--gold); outline-offset:10px; border-radius:18px; }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0) rotate(-.5deg); } 50%{ transform:translateY(-8px) rotate(.5deg); } }
+  body.opening .envelope{ animation:none; }
+
+  .env-glow{
+    position:absolute; inset:-22%; z-index:0; border-radius:50%;
+    background:radial-gradient(closest-side, var(--ink-glow), rgba(0,0,0,0) 72%);
+    filter:blur(6px);
+    pointer-events:none;
+  }
+  .env-back{
+    position:absolute; inset:0; z-index:1; border-radius:16px;
+    background:linear-gradient(160deg, var(--env-a) 0%, var(--env-b) 56%, var(--env-c) 100%);
+    box-shadow:0 34px 56px -18px rgba(0,0,0,.82), inset 0 0 0 1px var(--env-edge), 0 0 52px rgba(255,178,96,.16);
+  }
+  .env-back::after{
+    content:""; position:absolute; inset:9px; border-radius:10px;
+    border:1px solid var(--env-edge); opacity:.7;
+  }
+
+  /* 봉투 속 편지(둥근 사진 창) — 봉투가 열릴 때 위로 살짝 솟아오름 */
+  .env-letter{
+    position:absolute; left:7.5%; right:7.5%; top:11%; bottom:11%; z-index:2;
+    border-radius:9px;
+    background:linear-gradient(180deg, #fffdf6, #f8ecd2);
+    box-shadow:0 8px 16px rgba(0,0,0,.26), inset 0 0 0 1px rgba(160,120,60,.22);
+    display:flex; flex-direction:column; align-items:center;
+    padding-top:3.6%;
+    overflow:hidden;
+    transition: transform .8s cubic-bezier(.3,.72,.2,1) .14s, opacity .45s ease .42s;
+  }
+  .env-photo{
+    width:22.5%; aspect-ratio:1; border-radius:50%; overflow:hidden; display:block;
+    box-shadow:0 0 0 3px #fffdf6, 0 0 0 4.5px var(--env-b), 0 6px 12px rgba(0,0,0,.22);
+  }
+  .env-photo img{ width:100%; height:100%; object-fit:cover; object-position:56% 46%; display:block; }
+
+  /* 봉투 앞면(아래 V자 포켓) + To 문구 */
+  .env-front{ position:absolute; inset:0; z-index:3; border-radius:16px; overflow:hidden; pointer-events:none; }
+  .env-pocket{
+    position:absolute; inset:0;
+    clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
+    background:linear-gradient(168deg, var(--pk-a) 0%, var(--pk-b) 58%, var(--pk-c) 100%);
+  }
+  .env-pocket::before{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.05) 44%, rgba(0,0,0,0) 60%);
+  }
+  .env-pocket::after{
+    content:""; position:absolute; inset:9px; border-radius:0 0 10px 10px;
+    border:1px solid var(--env-edge); border-top:0; opacity:.55;
+  }
+  .env-to{
+    position:absolute; left:0; right:0; top:57%;
+    text-align:center;
+    font-family:var(--font-title); font-weight:600; font-size:19px; letter-spacing:.03em;
+    color:var(--env-ink);
+    text-shadow:0 1px 0 rgba(255,255,255,.35);
+  }
+  .env-note{
+    position:absolute; left:0; right:0; top:72%;
+    text-align:center;
+    font-family:var(--font-sans); font-size:10px; font-weight:600;
+    letter-spacing:.24em; text-indent:.24em;
+    color:var(--env-soft); opacity:.92;
+  }
+
+  /* 봉투 덮개(윗 삼각형) + 밀랍 인장 */
+  .env-flap{
+    position:absolute; left:0; right:0; top:0; height:44.5%; z-index:4;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background:linear-gradient(180deg, var(--fl-a) 0%, var(--fl-b) 62%, var(--fl-c) 100%);
+    transform-origin: 50% 0%;
+    transform: rotateX(0deg);
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    transition: transform .95s cubic-bezier(.32,.72,.2,1);
+    filter: drop-shadow(0 4px 4px rgba(60,30,0,.28));
+  }
+  .env-flap::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 74%, rgba(90,40,0,.10) 100%);
+  }
+  body.opening .env-flap, body[data-state="open"] .env-flap{ transform: rotateX(180deg); }
+
+  .env-seal{
+    position:absolute; left:50%; top:44%; z-index:5;
+    width:16.5%; aspect-ratio:1; border-radius:50%;
+    transform:translate(-50%,-50%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-title); font-weight:600; font-size:22px; line-height:1;
+    color:var(--seal-ink);
+    background:radial-gradient(circle at 34% 30%, var(--seal-a) 0%, var(--seal-b) 74%);
+    box-shadow:0 5px 12px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,232,178,.42), inset 0 -3px 6px rgba(0,0,0,.30);
+    text-shadow:0 1px 0 rgba(0,0,0,.3);
+    transition: opacity .35s ease, transform .45s cubic-bezier(.3,.7,.2,1);
+    pointer-events:none;
+  }
+  body.opening .env-seal, body[data-state="open"] .env-seal{
+    opacity:0; transform:translate(-50%,-50%) scale(1.55) rotate(14deg);
+  }
+  body.opening .env-letter, body[data-state="open"] .env-letter{
+    transform: translateY(-54%); opacity:0;
+  }
+
+  .env-hintwrap{
+    margin-top:30px; display:flex; flex-direction:column; align-items:center; gap:7px;
+    transition:opacity .25s ease;
+  }
+  body.opening .env-hintwrap, body[data-state="open"] .env-hintwrap{ opacity:0; }
+  .env-hint{
+    margin:0; display:inline-flex; align-items:center; gap:9px;
+    padding:10px 18px; border-radius:999px;
+    font-family:var(--font-sans); font-size:14.5px; font-weight:600; letter-spacing:.04em;
+    color:#fff3dc;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,226,176,.34);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    box-shadow:0 10px 26px rgba(0,0,0,.28);
+  }
+  .pulse{
+    width:7px; height:7px; border-radius:50%; background:var(--gold);
+    box-shadow:0 0 0 0 rgba(255,216,150,.65);
+    animation:pulse 1.9s ease-out infinite;
+  }
+  @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(255,216,150,.6); } 70%{ box-shadow:0 0 0 9px rgba(255,216,150,0); } 100%{ box-shadow:0 0 0 0 rgba(255,216,150,0); } }
+  .env-sub{ margin:0; font-family:var(--font-serif); font-size:12px; letter-spacing:.04em; color:rgba(255,238,214,.72); }
+  .env-cc{
+    position:fixed; left:0; right:0; bottom:calc(20px + var(--safe-bottom)); margin:0;
+    text-align:center; z-index:21;
+    font-family:var(--font-sans); font-size:11px; letter-spacing:.16em;
+    color:rgba(255,255,255,.56);
+  }
+
+  /* ================= 편지 화면 ================= */
+  .letter-view{
+    position:fixed; inset:0; z-index:10;
+    overflow-y:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+    opacity:0; visibility:hidden; transform:translateY(16px); pointer-events:none;
+    scrollbar-width:none;
+    transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s;
+  }
+  .letter-view::-webkit-scrollbar{ display:none; }
+  body.opening .letter-view, body[data-state="open"] .letter-view{
+    opacity:1; visibility:visible; transform:none; pointer-events:auto;
+    transition: opacity .85s ease .36s, transform .85s cubic-bezier(.2,.7,.2,1) .36s, visibility 0s linear 0s;
+  }
+  .letter-inner{
+    max-width:560px; margin:0 auto;
+    padding: calc(92px + var(--safe-top)) 24px calc(34px + var(--safe-bottom));
+  }
+  .eyebrow{
+    margin:0; font-family:var(--font-sans); font-size:11px; font-weight:700;
+    letter-spacing:.28em; text-indent:.28em;
+    color:var(--gold); text-shadow:0 1px 10px rgba(0,0,0,.55);
+  }
+  .title{
+    margin:12px 0 0;
+    font-family:var(--font-title); font-weight:600;
+    font-size:clamp(29px, 8.5vw, 38px); line-height:1.26; letter-spacing:-.005em;
+    color:#fffaf0;
+    text-shadow:0 2px 20px rgba(0,0,0,.6), 0 1px 2px rgba(0,0,0,.4);
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .sub{
+    margin:10px 0 0;
+    font-family:var(--font-serif); font-size:14.5px; line-height:1.6; letter-spacing:.01em;
+    color:rgba(255,240,218,.88);
+    text-shadow:0 1px 10px rgba(0,0,0,.55);
+    word-break:keep-all;
+  }
+  .rule{
+    width:46px; height:2px; margin:18px 0 16px;
+    background:linear-gradient(90deg, var(--gold), rgba(255,216,150,.25));
+    border-radius:2px;
+  }
+  .to{
+    margin:0 0 16px;
+    font-family:var(--font-serif); font-size:16.5px; font-weight:400; letter-spacing:.02em;
+    color:var(--gold-soft);
+    text-shadow:0 1px 10px rgba(0,0,0,.55);
+  }
+  .body{
+    font-family:var(--font-serif); font-size:16px; line-height:1.7; letter-spacing:.005em;
+    color:rgba(255,252,244,.97);
+    text-shadow:0 1px 10px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.35);
+  }
+  .body p{ margin:0 0 .95em; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; }
+  .body p:last-child{ margin-bottom:0; }
+  .sign-wrap{
+    margin-top:26px; display:flex; flex-direction:column; align-items:flex-end; gap:2px;
+  }
+  .sign{
+    margin:0;
+    font-family:var(--font-pen); font-size:31px; line-height:1.2; letter-spacing:.01em;
+    color:#fff1d2;
+    text-shadow:0 2px 12px rgba(0,0,0,.55);
+  }
+  .date{
+    margin:0; font-family:var(--font-sans); font-size:12.5px; letter-spacing:.12em;
+    color:rgba(255,244,224,.80);
+    text-shadow:0 1px 8px rgba(0,0,0,.55);
+  }
+  .foot{
+    margin-top:24px; display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  .cc{
+    margin:0; font-family:var(--font-sans); font-size:11.5px; letter-spacing:.16em;
+    color:rgba(255,255,255,.62);
+    text-shadow:0 1px 6px rgba(0,0,0,.5);
+  }
+  .share-link{
+    -webkit-appearance:none; appearance:none;
+    border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06);
+    color:rgba(255,244,226,.82); font-family:var(--font-sans); font-size:11.5px; letter-spacing:.04em;
+    padding:7px 14px; border-radius:999px; cursor:pointer;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  }
+  .share-link:hover{ background:rgba(255,255,255,.14); }
+
+  /* ================= 편집 시트 ================= */
+  .sheet-backdrop{
+    position:fixed; inset:0; z-index:55;
+    background:rgba(4,4,8,.56);
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .28s ease, visibility 0s linear .28s;
+  }
+  .sheet-backdrop.is-open{ opacity:1; visibility:visible; pointer-events:auto; transition:opacity .28s ease; }
+
+  .sheet{
+    position:fixed; left:0; right:0; bottom:0; z-index:60;
+    max-height:88dvh;
+    display:flex; flex-direction:column;
+    background:linear-gradient(180deg, #1c1a23 0%, #121118 100%);
+    color:#fff6e6;
+    border-radius:22px 22px 0 0;
+    border-top:1px solid rgba(255,220,160,.28);
+    box-shadow:0 -22px 54px rgba(0,0,0,.6);
+    transform:translateY(104%);
+    transition:transform .38s cubic-bezier(.3,.75,.2,1);
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .sheet.is-open{ transform:translateY(0); visibility:visible; pointer-events:auto; transition:transform .38s cubic-bezier(.3,.75,.2,1), visibility 0s linear 0s; }
+  .sheet-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 18px 10px; flex:0 0 auto;
+  }
+  .sheet-head h2{ margin:0; font-family:var(--font-sans); font-size:16px; font-weight:700; letter-spacing:.02em; color:#ffe7bd; }
+  .sheet-close{
+    -webkit-appearance:none; appearance:none; border:0; cursor:pointer;
+    width:34px; height:34px; border-radius:50%;
+    background:rgba(255,255,255,.08); color:#ffe9c6; font-size:15px; line-height:1;
+  }
+  .sheet-body{
+    flex:1 1 auto; min-height:0;
+    padding: 4px 18px 12px;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+  .field{ display:flex; flex-direction:column; gap:5px; margin-bottom:10px; }
+  .field > span.lb{ font-family:var(--font-sans); font-size:12px; font-weight:600; letter-spacing:.05em; color:#ffd79a; }
+  .field input, .field textarea{
+    width:100%; border-radius:12px;
+    border:1px solid rgba(255,225,170,.22);
+    background:rgba(255,255,255,.07);
+    color:#fffaf0;
+    font-family:var(--font-sans); font-size:15px; line-height:1.55;
+    padding:11px 13px; outline:none;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .field textarea{ line-height:1.6; resize:vertical; min-height:112px; white-space:pre-wrap; }
+  .field input:focus, .field textarea:focus{ border-color:rgba(255,214,140,.72); background:rgba(255,255,255,.1); }
+  .field .hint{ font-family:var(--font-sans); font-size:11.5px; color:rgba(255,236,205,.62); line-height:1.5; }
+  .row-date{ display:flex; align-items:flex-end; gap:8px; margin-bottom:12px; }
+  .row-date .field{ flex:1; margin-bottom:0; }
+  .field input[type="date"]{ color-scheme: dark; min-height:42px; }
+  .sheet-foot{
+    flex:0 0 auto; display:flex; gap:8px;
+    padding: 10px 18px calc(14px + var(--safe-bottom));
+    border-top:1px solid rgba(255,255,255,.07);
+    background:#121118;
+  }
+  .btn-main{
+    flex:1; -webkit-appearance:none; appearance:none; border:0; cursor:pointer;
+    border-radius:13px; padding:13px 16px;
+    font-family:var(--font-sans); font-size:15px; font-weight:700; letter-spacing:.02em;
+    color:#2b1a08;
+    background:linear-gradient(180deg, #ffe2a6, #e9b660);
+    box-shadow:0 8px 20px rgba(233,182,96,.26), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .btn-ghost{
+    -webkit-appearance:none; appearance:none; cursor:pointer;
+    border:1px solid rgba(255,225,170,.3); border-radius:13px;
+    padding:12px 16px;
+    font-family:var(--font-sans); font-size:14px; font-weight:600;
+    color:#ffe6bc; background:rgba(255,255,255,.05);
+    white-space:nowrap;
+  }
+  .sheet-note{
+    margin:8px 0 4px; padding:10px 12px; border-radius:12px;
+    background:rgba(255,216,150,.08); border:1px solid rgba(255,216,150,.16);
+    font-family:var(--font-sans); font-size:12px; line-height:1.6; color:rgba(255,236,205,.78);
+  }
+  .sheet-note b{ color:#ffe2a8; }
+
+  /* ================= 토스트 ================= */
+  .toast{
+    position:fixed; left:50%; bottom:calc(26px + var(--safe-bottom));
+    transform:translate(-50%, 14px);
+    z-index:70; max-width:calc(100vw - 36px);
+    padding:12px 16px; border-radius:14px;
+    background:rgba(16,14,20,.9);
+    border:1px solid rgba(255,220,160,.3);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    color:#fff3dc; font-family:var(--font-sans); font-size:12.5px; line-height:1.55; text-align:center;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .envelope{ animation:none; }
+    .pulse{ animation:none; }
+  }
+</style>
+</head>
+<body class="theme-sunrise" data-state="closed" data-theme="sunrise">
+
+  <!-- 배경 무음 루프 영상 + 어두운 가독성 스크림 -->
+  <video id="bgVideo" class="bg-video" autoplay muted loop playsinline preload="auto"
+         poster="assets/poster_sunrise.jpg" data-src="assets/video_sunrise.mp4"
+         src="assets/video_sunrise.mp4" aria-hidden="true" tabindex="-1"></video>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <!-- 상단 바: 테마 전환 탭(2종) · 영상 재생/일시정지 · 편집 -->
+  <header class="topbar">
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="테마 선택">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-theme="sunrise">🌅 바다 일출</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-theme="autumn">🍁 가을 단풍</button>
+      </div>
+      <span class="bar-sep" aria-hidden="true"></span>
+      <button type="button" class="act" id="playToggle" title="영상 일시정지" aria-label="영상 일시정지">⏸</button>
+      <button type="button" class="act" id="editOpen" title="편지 편집" aria-label="편지 편집">✎ 편집</button>
+    </div>
+  </header>
+
+  <!-- ① 봉투 화면 (닫힘) -->
+  <main class="env-view" id="envView">
+    <p class="env-kicker">GOLDLAND · VIDEO LETTER</p>
+
+    <button type="button" class="envelope" id="envelope" aria-label="봉투를 터치해 편지를 열어 보세요">
+      <span class="env-glow" aria-hidden="true"></span>
+      <span class="env-back" aria-hidden="true"></span>
+      <span class="env-letter" aria-hidden="true">
+        <span class="env-photo"><img id="envPhoto" src="assets/poster_sunrise.jpg" alt=""></span>
+      </span>
+      <span class="env-front" aria-hidden="true">
+        <span class="env-pocket"></span>
+        <span class="env-to" id="envTo">To. 소중한 분께</span>
+        <span class="env-note">VIDEO LETTER · 6초 무음 루프</span>
+      </span>
+      <span class="env-flap" aria-hidden="true"></span>
+      <span class="env-seal" aria-hidden="true">G</span>
+    </button>
+
+    <div class="env-hintwrap">
+      <p class="env-hint"><span class="pulse" aria-hidden="true"></span>터치해서 열어 보세요</p>
+      <p class="env-sub">6초 무음 영상 위에 마음을 담은 한 통</p>
+    </div>
+  </main>
+  <p class="env-cc" id="envCc">© goldland</p>
+
+  <!-- ② 편지 화면 (열림) — 긴 글은 이 영역이 부드럽게 스크롤됩니다 -->
+  <main class="letter-view" id="letterView" aria-hidden="true">
+    <div class="letter-inner">
+      <p class="eyebrow" id="vEyebrow">VIDEO LETTER · 바다 일출</p>
+      <h1 class="title" id="vTitle">다시 떠오르는 아침</h1>
+      <p class="sub" id="vSub">새벽 바다 위로 해가 오릅니다</p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="to" id="vTo">To. 소중한 분께</p>
+      <div class="body" id="vBody"></div>
+
+      <div class="sign-wrap">
+        <p class="sign" id="vSign">마음을 담아</p>
+        <p class="date" id="vDate">2026. 12. 26</p>
+      </div>
+
+      <div class="foot">
+        <p class="cc" id="vCc">© goldland</p>
+        <button type="button" class="share-link" id="shareInfo">영상편지 주소 복사</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ③ 편집 시트 -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <section class="sheet" id="editSheet" role="dialog" aria-modal="true" aria-label="편지 편집" aria-hidden="true">
+    <div class="sheet-head">
+      <h2>✎ 편지 편집</h2>
+      <button type="button" class="sheet-close" id="editClose" aria-label="편집 닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">
+        <span class="lb">받는 분</span>
+        <input id="edTo" type="text" maxlength="40" placeholder="소중한 분께" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="lb">제목</span>
+        <input id="edTitle" type="text" maxlength="40" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="lb">부제</span>
+        <input id="edSub" type="text" maxlength="60" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="lb">본문</span>
+        <textarea id="edBody" rows="8" placeholder="빈 줄을 넣으면 문단 사이에 여백이 생겨요."></textarea>
+        <span class="hint">빈 줄 = 문단 여백 · 30줄이 넘어도 부드럽게 스크롤돼요</span>
+      </label>
+      <label class="field">
+        <span class="lb">보내는 분</span>
+        <input id="edSign" type="text" maxlength="24" placeholder="마음을 담아" autocomplete="off">
+      </label>
+      <div class="row-date">
+        <label class="field">
+          <span class="lb">날짜</span>
+          <input id="edDate" type="date">
+        </label>
+        <button type="button" class="btn-ghost" id="btnToday">오늘</button>
+      </div>
+      <p class="sheet-note">지금 고친 문구는 <b>이 기기(브라우저)에만</b> 저장돼요. 카톡·문자로 보낼 때는 편지 화면 아래 <b>영상편지 주소 복사</b>를 눌러 나온 주소를 붙여 넣어 보내 보세요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn-ghost" id="btnReset">기본 문구</button>
+      <button type="button" class="btn-main" id="btnDone">적용하고 닫기</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="position:fixed;bottom:12px;left:0;right:0;text-align:center;color:#ffd896;font-size:13px">이 편지는 자바스크립트가 필요해요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function fmtDate(iso){
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(iso || '').trim());
+    if (!m) return String(iso || '');
+    return m[1] + '. ' + parseInt(m[2], 10) + '. ' + parseInt(m[3], 10);
+  }
+
+  var TODAY = todayISO();
+
+  var THEMES = {
+    sunrise: {
+      key: 'sunrise',
+      eyebrow: 'VIDEO LETTER · 바다 일출',
+      video: 'assets/video_sunrise.mp4',
+      poster: 'assets/poster_sunrise.jpg',
+      defaults: {
+        to: '소중한 분께',
+        title: '다시 떠오르는 아침',
+        sub: '새벽 바다 위로 해가 오릅니다',
+        body: '안녕하세요, 잘 지내고 계시지요.\n\n가장 어두운 새벽 끝에\n해는 제자리에서 다시 떠오릅니다.\n\n지난날의 무게는 잠시 바다에 내려놓고\n오늘의 햇살을 온몸으로 받아 보세요.\n\n어떤 날은 천천히, 어떤 날은 힘차게\n당신의 하루가 따뜻하게 빛나길.\n\n고맙습니다. 늘 건강하고 평안하시길.',
+        sign: '마음을 담아',
+        date: TODAY
+      }
+    },
+    autumn: {
+      key: 'autumn',
+      eyebrow: 'VIDEO LETTER · 가을 단풍',
+      video: 'assets/video_autumn.mp4',
+      poster: 'assets/poster_autumn.jpg',
+      defaults: {
+        to: '소중한 분께',
+        title: '단풍처럼 물든 하루',
+        sub: '산등성이 붉게 물든 계절입니다',
+        body: '안녕하세요.\n바람이 조금씩 차가워지는 계절입니다.\n\n나뭇잎이 붉게 물들 듯\n우리의 하루도 조용히 깊어 갑니다.\n\n부쩍 쌀쌀해진 아침, 옷깃을 여미시고\n따뜻한 차 한 잔 곁에 두세요.\n\n수고한 만큼 마음이 넉넉해지는 가을,\n늘 건강하시길 바랍니다.',
+        sign: '마음을 담아',
+        date: TODAY
+      }
+    }
+  };
+
+  var STORE_KEY = 'goldland.videoLetter.v1';
+  var cur = 'sunrise';
+  var state = {};
+  Object.keys(THEMES).forEach(function(k){ state[k] = Object.assign({}, THEMES[k].defaults); });
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      Object.keys(THEMES).forEach(function(k){
+        if (saved[k] && typeof saved[k] === 'object') {
+          Object.keys(THEMES[k].defaults).forEach(function(f){
+            if (typeof saved[k][f] === 'string') state[k][f] = saved[k][f];
+          });
+        }
+      });
+    }
+  } catch (e) {}
+
+  function $(id){ return document.getElementById(id); }
+  var body = document.body;
+  var video = $('bgVideo');
+  var envPhoto = $('envPhoto');
+
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render(){
+    var t = THEMES[cur], s = state[cur];
+    $('vEyebrow').textContent = t.eyebrow;
+    $('vTitle').textContent = s.title || '';
+    $('vSub').textContent = s.sub || '';
+    $('vSub').style.display = (s.sub || '').trim() ? '' : 'none';
+    $('vTo').textContent = 'To. ' + ((s.to || '').trim() || '소중한 분께');
+    $('envTo').textContent = 'To. ' + ((s.to || '').trim() || '소중한 분께');
+    $('vSign').textContent = s.sign || '';
+    $('vSign').style.display = (s.sign || '').trim() ? '' : 'none';
+    $('vDate').textContent = fmtDate(s.date);
+
+    var box = $('vBody');
+    box.innerHTML = '';
+    var paras = String(s.body || '').replace(/\r\n?/g, '\n').split(/\n[ \t]*\n+/);
+    paras.forEach(function(p){
+      p = p.replace(/^\n+|\n+$/g, '');
+      if (!p.trim()) return;
+      var el = document.createElement('p');
+      el.textContent = p;
+      box.appendChild(el);
+    });
+  }
+
+  /* ---------- 편집 시트 동기화 ---------- */
+  function syncEditor(){
+    var s = state[cur];
+    $('edTo').value = s.to || '';
+    $('edTitle').value = s.title || '';
+    $('edSub').value = s.sub || '';
+    $('edBody').value = s.body || '';
+    $('edSign').value = s.sign || '';
+    $('edDate').value = /^\d{4}-\d{2}-\d{2}$/.test(s.date || '') ? s.date : TODAY;
+  }
+
+  /* ---------- 영상 ---------- */
+  function setPlayIcon(playing){
+    var b = $('playToggle');
+    var on = (typeof playing === 'boolean') ? playing : !video.paused;
+    b.textContent = on ? '⏸' : '▶';
+    b.title = on ? '영상 일시정지' : '영상 재생';
+    b.setAttribute('aria-label', on ? '영상 일시정지' : '영상 재생');
+  }
+  function playVideo(){
+    video.muted = true; video.loop = true;
+    try {
+      var p = video.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function(){ setPlayIcon(true); }).catch(function(){ setPlayIcon(false); });
+      }
+    } catch (e) {}
+  }
+  video.addEventListener('play', function(){ setPlayIcon(true); });
+  video.addEventListener('pause', function(){ setPlayIcon(false); });
+  video.addEventListener('playing', function(){ setPlayIcon(true); });
+
+  $('playToggle').addEventListener('click', function(){
+    if (video.paused) playVideo(); else video.pause();
+  });
+
+  /* ---------- 테마 전환 ---------- */
+  function setTheme(key){
+    if (!THEMES[key]) return;
+    cur = key;
+    body.classList.remove('theme-sunrise', 'theme-autumn');
+    body.classList.add('theme-' + key);
+    body.setAttribute('data-theme', key);
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
+      var on = b.getAttribute('data-theme') === key;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var t = THEMES[key];
+    if (video.getAttribute('data-src') !== t.video) {
+      video.setAttribute('data-src', t.video);
+      video.setAttribute('src', t.video);
+      video.setAttribute('poster', t.poster);
+      try { video.load(); } catch (e) {}
+    }
+    envPhoto.setAttribute('src', t.poster);
+    render();
+    syncEditor();
+    playVideo();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
+    b.addEventListener('click', function(){ setTheme(b.getAttribute('data-theme')); });
+  });
+
+  /* ---------- 봉투 열기 ---------- */
+  function openLetter(){
+    var st = body.getAttribute('data-state');
+    if (st !== 'closed') return;
+    body.setAttribute('data-state', 'opening');
+    body.classList.add('opening');
+    playVideo();
+    $('envCc').style.transition = 'opacity .35s ease';
+    $('envCc').style.opacity = '0';
+    window.setTimeout(function(){
+      body.classList.remove('opening');
+      body.setAttribute('data-state', 'open');
+      $('envView').setAttribute('aria-hidden', 'true');
+      $('letterView').setAttribute('aria-hidden', 'false');
+      $('letterView').scrollTop = 0;
+      document.dispatchEvent(new CustomEvent('letter:opened'));
+    }, 680);
+  }
+  $('envelope').addEventListener('click', openLetter);
+
+  /* ---------- 편집 시트 ---------- */
+  function openSheet(){
+    syncEditor();
+    $('editSheet').classList.add('is-open');
+    $('sheetBackdrop').classList.add('is-open');
+    $('editSheet').setAttribute('aria-hidden', 'false');
+  }
+  function closeSheet(){
+    $('editSheet').classList.remove('is-open');
+    $('sheetBackdrop').classList.remove('is-open');
+    $('editSheet').setAttribute('aria-hidden', 'true');
+  }
+  $('editOpen').addEventListener('click', openSheet);
+  $('editClose').addEventListener('click', closeSheet);
+  $('btnDone').addEventListener('click', closeSheet);
+  $('sheetBackdrop').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
+
+  [['edTo','to'], ['edTitle','title'], ['edSub','sub'], ['edBody','body'], ['edSign','sign'], ['edDate','date']].forEach(function(pair){
+    $(pair[0]).addEventListener('input', function(e){
+      state[cur][pair[1]] = e.target.value;
+      render(); save();
+    });
+  });
+  $('btnToday').addEventListener('click', function(){
+    state[cur].date = todayISO();
+    $('edDate').value = state[cur].date;
+    render(); save();
+  });
+  $('btnReset').addEventListener('click', function(){
+    state[cur] = Object.assign({}, THEMES[cur].defaults);
+    syncEditor(); render(); save();
+  });
+
+  /* ---------- 영상편지 주소 복사 (카톡·문자 공유 · 외부 POST 없음) ---------- */
+  var toastT = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    window.clearTimeout(toastT);
+    toastT = window.setTimeout(function(){ el.classList.remove('show'); }, 3800);
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  var shareBtn = $('shareInfo'), shareLabel = shareBtn.textContent, shareT = null;
+  shareBtn.addEventListener('click', function(){
+    var url = location.href.split('#')[0];
+    function done(ok){
+      if (ok) {
+        toast('영상편지 주소를 복사했어요. 카톡·문자에 붙여 넣어 보내 보세요.');
+        shareBtn.textContent = '복사됨 ✓';
+        window.clearTimeout(shareT);
+        shareT = window.setTimeout(function(){ shareBtn.textContent = shareLabel; }, 2200);
+      } else {
+        toast('주소를 자동으로 복사하지 못했어요. 주소창의 주소를 복사해 카톡·문자에 붙여 넣어 보세요.');
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ done(true); }, function(){ done(legacyCopy(url)); });
+    } else {
+      done(legacyCopy(url));
+    }
+  });
+
+  /* ---------- 시작 ---------- */
+  render();
+  syncEditor();
+  setPlayIcon(false);
+  if (document.documentElement.scrollHeight) { /* noop */ }
+  // 폰트 준비 후 한 번 더 (자간·줄바꿈 안정화)
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ render(); }).catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
   © goldland · 무료 샘플 (무단 재배포·재판매 금지)
-  편지 카드 모음집 — 성탄 · 신년 · (준비 중) 기념일·생일·감사
+  편지 카드 무료 샘플 모음집 (공개 전환본 · 2026-12-27)
+  공개 무료 샘플 4종: 성탄 1(달빛 소나무) · 신년 1(산능선 해돋이) · 생일·축하(C07 분홍 장미) · 감사·안부(C10 흰 들꽃)
+  구매자 전용 전체 세트(비공개): 성탄 8종 · 신년 8종 · 사진 카드 19종 · 실사 편지지 20종 · 실사 엽서 12종
   이 파일은 무료 샘플입니다. 무단 재배포·재판매를 금지합니다.
 -->
 <html lang="ko">
@@ -12,15 +14,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="goldland 편지 카드">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="goldland 편지 카드 모음집">
-<meta property="og:description" content="성탄·신년·기념일 편지 카드를 골라 봉투를 열어 보세요">
+<meta property="og:title" content="goldland 무료 샘플 편지 카드">
+<meta property="og:description" content="먼저 열어 볼 수 있는 대표 무료 샘플 4종 — 성탄 1 · 신년 1 · 생일·축하 1 · 감사·안부 1">
 <meta property="og:url" content="https://kim-daehyeun.github.io/season-card-2026/cards/">
 <meta property="og:image" content="https://kim-daehyeun.github.io/season-card-2026/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="goldland 편지 카드 모음집">
-<meta name="twitter:description" content="성탄·신년·기념일 편지 카드를 골라 봉투를 열어 보세요">
+<meta name="twitter:title" content="goldland 무료 샘플 편지 카드">
+<meta name="twitter:description" content="먼저 열어 볼 수 있는 대표 무료 샘플 4종 — 성탄 1 · 신년 1 · 생일·축하 1 · 감사·안부 1">
 <meta name="twitter:image" content="https://kim-daehyeun.github.io/season-card-2026/og-cover.jpg">
-<title>goldland 편지 카드 모음집 · 성탄 · 신년 · 기념일</title>
+<title>goldland 무료 샘플 편지 카드 · 무료 샘플 4종</title>
 <style>
   :root{
     --gold:#f2d28b; --gold-soft:#e8c887; --cream:#fff8ea; --ink:#0b1738;
@@ -28,101 +30,135 @@
     --font-body:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   }
   *{ box-sizing:border-box; }
-  html{ height:100%; }
+  html{ height:100%; background:#050b1c; }
   body{ margin:0; min-height:100%; padding:0;
     font-family:var(--font-body); color:var(--cream);
-    background:radial-gradient(120% 90% at 50% 20%, #1a2b58 0%, #0b1738 45%, #050b1c 100%);
-    background-attachment:fixed;
+    background:radial-gradient(120% 110% at 50% 10%, #1a2b58 0%, #0b1738 45%, #050b1c 100%) no-repeat;
+    background-color:#050b1c;
     -webkit-tap-highlight-color:transparent; }
   .wrap{ min-height:100dvh; display:flex; flex-direction:column; align-items:center;
-    padding:calc(28px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom)); }
-  header{ text-align:center; margin:6px 0 22px; }
-  .eyebrow{ margin:0 0 10px; font-size:11px; letter-spacing:.28em; color:var(--gold-soft); opacity:.9; }
-  h1{ margin:0; font-family:var(--font-title); font-weight:700; font-size:clamp(26px, 7.4vw, 34px); letter-spacing:.02em; color:var(--gold);
-    text-shadow:0 2px 16px rgba(242,210,139,.22); }
-  .sub{ margin:10px 0 0; font-size:13.5px; line-height:1.6; color:rgba(255,248,234,.72); }
-  .rule{ display:flex; align-items:center; gap:10px; width:min(100%, 360px); margin:16px auto 0; color:var(--gold); opacity:.55; font-size:12px; }
+    padding:calc(14px + env(safe-area-inset-top)) 18px calc(10px + env(safe-area-inset-bottom)); }
+  header{ text-align:center; margin:0 0 8px; }
+  .eyebrow{ margin:0 0 5px; font-size:10px; letter-spacing:.28em; color:var(--gold-soft); opacity:.9; }
+  h1{ margin:0; font-family:var(--font-title); font-weight:700; font-size:clamp(23px, 6.8vw, 31px); letter-spacing:.02em; color:var(--gold);
+    line-height:1.15; text-shadow:0 2px 16px rgba(242,210,139,.22); }
+  .sub{ margin:5px 0 0; font-size:12px; line-height:1.45; color:rgba(255,248,234,.72); }
+  .rule{ display:flex; align-items:center; gap:10px; width:min(100%, 360px); margin:6px auto 0; color:var(--gold); opacity:.55; font-size:10px; }
   .rule::before, .rule::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(242,210,139,.55), transparent); }
-  main{ width:min(100%, 420px); display:flex; flex-direction:column; gap:14px; }
-  a.card, div.card{ position:relative; display:flex; align-items:center; gap:16px; width:100%;
-    padding:18px 18px; border-radius:18px; text-decoration:none; color:inherit;
-    border:1px solid rgba(242,210,139,.42);
+  main{ width:min(100%, 420px); display:flex; flex-direction:column; gap:10px; }
+
+  .group{ display:flex; flex-direction:column; gap:8px; }
+  .group-title{ display:flex; align-items:center; gap:10px; margin:0 4px; font-family:var(--font-title); font-size:13px; font-weight:700;
+    letter-spacing:.05em; color:var(--gold); }
+  .group-title::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(242,210,139,.5), rgba(242,210,139,0)); }
+
+  a.card{ position:relative; display:flex; align-items:center; gap:13px; width:100%; padding:10px 14px; border-radius:16px;
+    text-decoration:none; color:inherit; border:1px solid rgba(242,210,139,.42);
     background:linear-gradient(155deg, rgba(38,58,110,.72) 0%, rgba(15,27,60,.86) 55%, rgba(9,17,40,.92) 100%);
-    box-shadow:0 10px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+    box-shadow:0 8px 22px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06);
     transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     -webkit-appearance:none; appearance:none; }
   a.card:active{ transform:scale(.985); border-color:var(--gold); box-shadow:0 6px 20px rgba(0,0,0,.4), 0 0 0 1px rgba(242,210,139,.35); }
   a.card:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
   @media (hover:hover){
-    a.card:hover{ transform:translateY(-2px); border-color:var(--gold); box-shadow:0 14px 32px rgba(0,0,0,.42), 0 0 22px rgba(242,210,139,.14); }
+    a.card:hover{ transform:translateY(-2px); border-color:var(--gold); box-shadow:0 14px 30px rgba(0,0,0,.42), 0 0 22px rgba(242,210,139,.14); }
   }
-  .icon{ flex:0 0 auto; width:52px; height:52px; border-radius:14px; display:grid; place-items:center; font-size:26px;
+  .icon{ flex:0 0 auto; width:42px; height:42px; border-radius:12px; display:grid; place-items:center; font-size:21px;
     background:radial-gradient(circle at 30% 25%, rgba(242,210,139,.26), rgba(242,210,139,.06) 70%);
     border:1px solid rgba(242,210,139,.32); }
-  .txt{ flex:1 1 auto; min-width:0; }
-  .name{ font-family:var(--font-title); font-size:18px; font-weight:700; letter-spacing:.01em; color:var(--cream); word-break:keep-all; }
-  .desc{ margin-top:4px; font-size:12.5px; line-height:1.5; color:rgba(255,248,234,.66); word-break:keep-all; }
-  .go{ flex:0 0 auto; font-size:20px; color:var(--gold); opacity:.85; padding-left:2px; }
-  div.card.soon{ gap:12px; border-style:dashed; border-color:rgba(242,210,139,.26); background:linear-gradient(155deg, rgba(28,42,84,.42), rgba(10,18,40,.62)); box-shadow:none; cursor:default; }
-  div.card.soon .name{ font-size:16px; letter-spacing:-.01em; }
-  div.card.soon .icon{ background:radial-gradient(circle at 30% 25%, rgba(242,210,139,.12), rgba(242,210,139,.02) 70%); border-color:rgba(242,210,139,.2); opacity:.85; }
-  div.card.soon .name{ color:rgba(255,248,234,.72); }
-  div.card.soon .desc{ color:rgba(255,248,234,.48); }
-  .badge{ flex:0 0 auto; font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--gold-soft);
-    padding:5px 9px; border-radius:999px; border:1px solid rgba(242,210,139,.4); background:rgba(242,210,139,.08); white-space:nowrap; }
-  footer{ margin-top:auto; padding-top:28px; text-align:center; }
-  .foot-mark{ display:block; font-size:11px; color:rgba(255,248,234,.52); line-height:1.7; }
-  .foot-orn{ margin:0 0 8px; font-size:12px; letter-spacing:.3em; color:var(--gold); opacity:.5; }
+  .txt{ flex:1 1 auto; min-width:0; display:block; }
+  .name{ display:block; font-family:var(--font-title); font-size:16px; line-height:1.25; font-weight:700; letter-spacing:.01em; color:var(--cream); word-break:keep-all; }
+  .desc{ display:block; margin-top:2px; font-size:11.5px; line-height:1.4; color:rgba(255,248,234,.66); word-break:keep-all; }
+  .go{ flex:0 0 auto; font-size:19px; color:var(--gold); opacity:.85; padding-left:2px; }
+
+  .setbox{ border-radius:16px; padding:11px 14px 10px; border:1px dashed rgba(242,210,139,.34);
+    background:linear-gradient(155deg, rgba(28,42,84,.5), rgba(10,18,40,.66)); }
+  .set-lead{ margin:0 0 7px; font-size:11.5px; line-height:1.5; color:rgba(255,248,234,.78); word-break:keep-all; }
+  .set-lead b{ color:var(--gold-soft); }
+  .sets{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px; }
+  .sets li{ display:flex; align-items:baseline; gap:8px; padding:0 0 4px; border-bottom:1px solid rgba(242,210,139,.10); }
+  .sets li:last-child{ border-bottom:0; padding-bottom:0; }
+  .sn{ flex:0 0 auto; font-size:11.5px; font-weight:700; color:var(--cream); white-space:nowrap; }
+  .sn b{ color:var(--gold); }
+  .sd{ flex:1 1 auto; min-width:0; font-size:10.5px; line-height:1.4; color:rgba(255,248,234,.58); word-break:keep-all; text-align:right; }
+  .set-note{ margin:7px 0 0; font-size:10.5px; line-height:1.45; color:rgba(255,248,234,.5); word-break:keep-all; }
+
+  footer{ margin-top:auto; padding-top:8px; text-align:center; }
+  .foot-note{ margin:0 0 3px; font-size:10px; line-height:1.45; color:rgba(255,248,234,.5); word-break:keep-all; }
+  .foot-mark{ display:block; font-size:10px; color:rgba(255,248,234,.52); line-height:1.45; }
+  .foot-orn{ margin:0; font-size:10px; line-height:1.3; letter-spacing:.3em; color:var(--gold); opacity:.5; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <p class="eyebrow">GOLDLAND · LETTER CARD</p>
-    <h1>편지 카드 모음집</h1>
-    <p class="sub">마음을 담아 전하는 실사 편지 카드<br>열어 보고 싶은 카드를 골라 주세요</p>
+    <p class="eyebrow">GOLDLAND · FREE SAMPLE</p>
+    <h1>무료 샘플 편지 카드</h1>
+    <p class="sub">마음을 담아 전하는 실사 편지 카드<br>먼저 열어 볼 수 있는 대표 무료 샘플 4종</p>
     <div class="rule">✦</div>
   </header>
 
-  <main aria-label="편지 카드 목록">
-    <a class="card" href="../xmas/">
-      <span class="icon" aria-hidden="true">🎄</span>
-      <span class="txt">
-        <span class="name" style="display:block">성탄 카드</span>
-        <span class="desc" style="display:block">달빛 소나무 · 겨울 전구 불빛 2종</span>
-      </span>
-      <span class="go" aria-hidden="true">›</span>
-    </a>
+  <main aria-label="무료 샘플 4종과 구매자 전용 전체 세트 안내">
 
-    <a class="card" href="../newyear/">
-      <span class="icon" aria-hidden="true">🌅</span>
-      <span class="txt">
-        <span class="name" style="display:block">신년 카드</span>
-        <span class="desc" style="display:block">산능선 · 바다 황금빛 해돋이 2종</span>
-      </span>
-      <span class="go" aria-hidden="true">›</span>
-    </a>
+    <section class="group" aria-labelledby="grp-free">
+      <h2 class="group-title" id="grp-free">🎁 무료 샘플 4종</h2>
 
-    <a class="card" href="../photo-cards/">
-      <span class="icon" aria-hidden="true">🌸</span>
-      <span class="txt">
-        <span class="name" style="display:block">사진 편지 카드 12종</span>
-        <span class="desc" style="display:block">신년·겨울·생일·축하·감사 — 실사 사진 12장</span>
-      </span>
-      <span class="go" aria-hidden="true">›</span>
-    </a>
+      <a class="card" href="../xmas/" data-free="x1">
+        <span class="icon" aria-hidden="true">🎄</span>
+        <span class="txt">
+          <span class="name">성탄 1 · 달빛 소나무</span>
+          <span class="desc">성탄 카드 무료 샘플 1종 · 봉투를 눌러 열어 보세요</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
 
-    <a class="card" href="../video-letter/">
-      <span class="icon" aria-hidden="true">🎬</span>
-      <span class="txt">
-        <span class="name" style="display:block">영상편지 카드 2종</span>
-        <span class="desc" style="display:block">바다 일출·가을 단풍 — 6초 무음 루프 · 장문 OK</span>
-      </span>
-      <span class="go" aria-hidden="true">›</span>
-    </a>
+      <a class="card" href="../newyear/" data-free="n1">
+        <span class="icon" aria-hidden="true">🌅</span>
+        <span class="txt">
+          <span class="name">신년 1 · 산능선 해돋이</span>
+          <span class="desc">신년 카드 무료 샘플 1종 · 첫 아침 빛을 당신에게</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+
+      <a class="card" href="../photo-cards/?cat=flower" data-free="c07">
+        <span class="icon" aria-hidden="true">🌸</span>
+        <span class="txt">
+          <span class="name">생일·축하 · 분홍 장미</span>
+          <span class="desc">사진 카드 무료 샘플 1종 · 오늘의 주인공에게</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+
+      <a class="card" href="../photo-cards/?cat=thanks" data-free="c10">
+        <span class="icon" aria-hidden="true">🌼</span>
+        <span class="txt">
+          <span class="name">감사·안부 · 흰 들꽃</span>
+          <span class="desc">사진 카드 무료 샘플 1종 · 문득 그리운 마음에</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </section>
+
+    <section class="group" id="buyer" aria-labelledby="grp-buyer">
+      <h2 class="group-title" id="grp-buyer">🔒 구매자 전용 전체 세트</h2>
+      <div class="setbox">
+        <p class="set-lead">무료 샘플을 뺀 전체 세트는 <b>구매자 전용(비공개)</b>으로 제공합니다. 세트별 구성은 다음과 같습니다.</p>
+        <ul class="sets" aria-label="구매자 전용 전체 세트 구성">
+          <li><span class="sn">🎄 성탄 카드 <b>8종</b></span><span class="sd">무료 샘플 1종 + 구매자 전용 7종</span></li>
+          <li><span class="sn">🌅 신년 카드 <b>8종</b></span><span class="sd">무료 샘플 1종 + 구매자 전용 7종</span></li>
+          <li><span class="sn">🌸 사진 카드 <b>19종</b></span><span class="sd">신년 3 · 성탄 2 · 겨울·안부 6 · 생일·축하 4 · 감사·위로 4<br>무료 샘플 2종 + 구매자 전용 17종</span></li>
+          <li><span class="sn">✉️ 실사 편지지 <b>20종</b></span><span class="sd">A4 PDF · 4계절 탭 · 장문 자동 이어쓰기 · 한컴 호환</span></li>
+          <li><span class="sn">📮 실사 엽서 <b>12종</b></span><span class="sd">인스타·카톡용 4:5 세로형 이미지</span></li>
+        </ul>
+        <p class="set-note">※ 가격·구매 방법은 아직 정해지지 않았습니다. 준비가 되면 이 페이지에 안내드릴게요.</p>
+      </div>
+    </section>
+
   </main>
 
   <footer>
+    <p class="foot-note">무료 샘플 카드에는 ‘© goldland · 무료 샘플’ 워터마크가 표시됩니다.</p>
     <p class="foot-orn">✦ ✦ ✦</p>
     <span class="foot-mark">© goldland · 무료 샘플 (무단 재배포·재판매 금지)</span>
   </footer>
